@@ -281,19 +281,45 @@
 
     <section id="delivery">
       <div class="wrap">
-        <h2>How Digital Delivery Works</h2>
+        <h2>Two Privacy-First Delivery Modes</h2>
+        <div class="grid" style="margin-bottom:20px;">
+          <div class="card">
+            <div>
+              <span class="tag">Mode 1 · Managed Ephemeral</span>
+              <h3>Send Raw Exports + Verifiable Shred Receipt</h3>
+              <p>For teams who want zero manual prep. Send full order &amp; settlement CSVs; we run deterministic DuckDB SQL in an isolated temporary directory and overwrite + unlink raw files immediately upon report generation.</p>
+              <ul class="spec">
+                <li>Raw files are <strong>never</strong> stored in a database or sent to any LLM</li>
+                <li>Every report includes a verifiable <strong>Data Lifecycle Destruction Receipt</strong> (SHA-256 hash, bytes zeroed, UTC destruction timestamp)</li>
+                <li>Full lifecycle disclosed in our <a href="privacy.html">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <span class="tag">Mode 2 · Zero-Egress Local Sanitizer</span>
+              <h3>PII Never Leaves Your Computer</h3>
+              <p>For strict compliance teams. Strip buyer names, phone numbers, addresses, emails, and ID numbers locally before uploading — backed by a mandatory server-side PII Gate that rejects any uncleaned file before disk write.</p>
+              <ul class="spec">
+                <li>Browser-local tool locked with <code>CSP: default-src 'none'</code> (save via Ctrl+S and run completely offline)</li>
+                <li>Server-side <strong>HTTP 422 PII Gate</strong> scans headers &amp; cells in memory and refuses any file with remaining PII</li>
+              </ul>
+            </div>
+            <a class="btn btn-ghost" href="sanitizer.html">Open Offline Local CSV Sanitizer</a>
+          </div>
+        </div>
         <div class="cols-3">
           <div class="mini">
             <h3>1. Checkout via Creem</h3>
-            <p>Payments and global sales tax/VAT are processed securely by Creem as Merchant of Record. You receive an instant invoice and confirmation email.</p>
+            <p>Payments and global sales tax/VAT are processed securely by Creem as Merchant of Record with instant invoicing.</p>
           </div>
           <div class="mini">
-            <h3>2. Read-Only Input</h3>
-            <p>For reconciliation audits, you share anonymized CSV exports (no buyer PII or store passwords required). For digests, you confirm your CPV/region profile.</p>
+            <h3>2. Choose Mode 1 or Mode 2</h3>
+            <p>Upload sanitized CSVs (Mode 2 strict gate) or raw exports (Mode 1 zero-fill immediate shred). Zero store passwords required.</p>
           </div>
           <div class="mini">
-            <h3>3. Structured Deliverable</h3>
-            <p>You receive a standalone interactive HTML report + JSON breakdown via email within 24 hours, or recurring weekly digests straight to your inbox.</p>
+            <h3>3. Verifiable Deliverable</h3>
+            <p>Receive a standalone interactive HTML audit report + JSON breakdown + Destruction Receipt within 24 hours.</p>
           </div>
         </div>
       </div>
