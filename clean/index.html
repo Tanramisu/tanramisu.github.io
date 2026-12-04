@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="/clean/">
+  <title>Free offline cleaner · Tanramisu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+  <script defer src="sanitizer-v2.bundle.js"></script>
+  <script type="module" src="clean.js"></script>
+</head>
+<body data-site="clean">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="https://tanramisu.com/">Tanramisu <span class="slash" aria-hidden="true">/</span></a><nav class="nav-links" aria-label="Tanramisu"><a href="/data/">Data</a><a href="/clean/" aria-current="page">Clean</a><a data-nav="0" href="/technical.html">Technical</a><a data-nav="1" href="/privacy.html">Privacy</a><a data-nav="2" href="/#pricing">Pricing</a></nav><div class="nav-actions"><select id="language" data-nav="4" aria-label="Language"><option value="en">EN</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="de">DE</option><option value="es">ES</option></select><a class="btn ghost" data-nav="3" href="/data/#account">Log in / Account</a></div></div></header>
+<main class="wrap hero">
+  <h1 data-i18n data-en="Free offline cleaner" data-zh-cn="免费离线清洗" data-ja="無料オフラインクリーナー" data-de="Kostenloser Offline-Reiniger" data-es="Limpiador offline gratis">Free offline cleaner</h1>
+  <p class="lead" data-i18n data-en="Remove private fields or replace them with local codes before sharing an order or payout file. Reuse your private key to keep the same codes next month." data-zh-cn="分享订单或结算文件前，先删除隐私字段或换成本地代号。下个月导入同一份私钥，继续用原来的代号。" data-ja="注文や入金ファイルを共有する前に、個人情報を削除するかローカルコードに置き換えます。翌月も同じキーでコードを引き継げます。" data-de="Entferne private Felder oder ersetze sie vor dem Teilen durch lokale Codes. Nutze nächsten Monat denselben Schlüssel für dieselben Codes." data-es="Quita campos privados o sustitúyelos por códigos locales antes de compartir archivos. Reutiliza tu clave para mantener los códigos el próximo mes.">Remove private fields or replace them with local codes before sharing an order or payout file. Reuse your private key to keep the same codes next month.</p>
+  <p class="eyebrow" data-i18n data-en="Files stay on this device" data-zh-cn="文件只在本机处理" data-ja="ファイルはこの端末で処理" data-de="Dateien bleiben auf diesem Gerät" data-es="Los archivos se quedan en este dispositivo">Files stay on this device</p>
+  <section class="section stack">
+    <h2 data-i18n data-en="Clean a spreadsheet" data-zh-cn="清洗表格" data-ja="表をクリーニング" data-de="Tabelle bereinigen" data-es="Limpia una hoja de cálculo">Clean a spreadsheet</h2>
+    <div class="grid">
+      <div class="panel stack">
+        <label class="field"><strong data-i18n data-en="Spreadsheet" data-zh-cn="订单或结算表" data-ja="表計算ファイル" data-de="Tabelle" data-es="Hoja de cálculo">Spreadsheet</strong><input id="clean-input" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv"></label>
+        <small class="muted">XLSX · XLS · ODS · CSV · TSV</small>
+      </div>
+      <div class="panel stack">
+        <label class="field"><strong data-i18n data-en="Previous private key (optional)" data-zh-cn="导入上月私钥（可选）" data-ja="前月の秘密鍵（任意）" data-de="Vorheriger Schlüssel (optional)" data-es="Clave privada anterior (opcional)">Previous private key (optional)</strong><input id="prior-key" type="file" accept=".json"></label>
+        <small class="muted">*_PRIVATE_KEY_DO_NOT_UPLOAD.json</small>
+        <p id="key-status" class="status" role="status"></p>
+      </div>
+    </div>
+    <p id="clean-status" class="status" role="status"></p>
+    <div id="clean-editor" class="stack" hidden>
+      <label class="field"><span data-i18n data-en="Worksheet" data-zh-cn="工作表" data-ja="シート" data-de="Arbeitsblatt" data-es="Hoja">Worksheet</span><select id="sheet"></select></label>
+      <p id="hidden-sheets" class="status"></p>
+      <p data-i18n data-en="Choose which columns to keep, remove or replace with codes. Fields with detected private values are marked for removal by default." data-zh-cn="选择保留、删除或替换为代号的列。检测到隐私内容的列默认删除。" data-ja="列ごとに保持・削除・コード化を選択します。個人情報を検出した列は初期設定で削除されます。" data-de="Wähle je Spalte Behalten, Entfernen oder Ersetzen. Erkannte private Felder werden standardmäßig entfernt." data-es="Elige qué columnas conservar, quitar o sustituir por códigos. Los campos privados detectados se marcan para quitar.">Choose which columns to keep, remove or replace with codes. Fields with detected private values are marked for removal by default.</p>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Column</th><th scope="col">Detected</th><th scope="col">Action</th></tr></thead><tbody id="columns"></tbody></table></div>
+      <label><input type="checkbox" id="mask" checked> <span data-i18n data-en="Mask private values in kept cells" data-zh-cn="遮盖保留单元格里的隐私内容" data-ja="保持したセル内の個人情報を隠す" data-de="Private Werte in behaltenen Zellen maskieren" data-es="Ocultar valores privados en las celdas conservadas">Mask private values in kept cells</span></label>
+      <div class="actions">
+        <button type="button" class="btn" id="run-clean" data-i18n data-en="Review cleaned data" data-zh-cn="检查清洗结果" data-ja="処理結果を確認" data-de="Bereinigte Daten prüfen" data-es="Revisar datos limpios">Review cleaned data</button>
+        <button type="button" class="btn ghost" id="save-clean" data-i18n data-en="Download cleaned CSV" data-zh-cn="下载清洗后的 CSV" data-ja="処理済み CSV を保存" data-de="Bereinigte CSV laden" data-es="Descargar CSV limpio">Download cleaned CSV</button>
+        <button type="button" class="btn ghost" id="save-key" data-i18n data-en="Download private key" data-zh-cn="下载私钥" data-ja="秘密鍵を保存" data-de="Privaten Schlüssel laden" data-es="Descargar clave privada">Download private key</button>
+      </div>
+      <div id="clean-preview" class="table-wrap clean-preview" hidden></div>
+    </div>
+  </section>
+  <section class="section stack">
+    <h2 data-i18n data-en="Restore codes on this device" data-zh-cn="在本机还原代号" data-ja="端末でコードを復元" data-de="Codes auf diesem Gerät wiederherstellen" data-es="Restaura códigos en este dispositivo">Restore codes on this device</h2>
+    <div class="grid panel">
+      <label class="field"><strong data-i18n data-en="Report file · JSON, CSV, TSV or TXT" data-zh-cn="报告文件 · JSON、CSV、TSV 或 TXT" data-ja="レポート · JSON、CSV、TSV、TXT" data-de="Bericht · JSON, CSV, TSV oder TXT" data-es="Informe · JSON, CSV, TSV o TXT">Report file · JSON, CSV, TSV or TXT</strong><input id="restore-input" type="file" accept=".csv,.tsv,.json,.txt"></label>
+      <label class="field"><strong data-i18n data-en="Private key" data-zh-cn="私钥" data-ja="秘密鍵" data-de="Privater Schlüssel" data-es="Clave privada">Private key</strong><input id="restore-key" type="file" accept=".json"></label>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="restore" data-i18n data-en="Restore &amp; download" data-zh-cn="还原并下载" data-ja="復元して保存" data-de="Wiederherstellen und laden" data-es="Restaurar y descargar">Restore &amp; download</button><a href="local_sanitizer.py" download>Python CLI (.py)</a></div>
+    <p id="restore-status" class="status" role="status"></p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap foot-links"><span>© Tanramisu · Tan Yuyan</span><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/data/#support">Support</a></div></footer>
+</body>
+</html>

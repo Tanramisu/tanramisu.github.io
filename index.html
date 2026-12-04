@@ -1,325 +1,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tanramisu — Deterministic Tools for Public Data &amp; Audit</title>
-  <meta name="description" content="Independent software and data studio building deterministic e-commerce billing reconciliation audits, offline zero-egress Excel/CSV privacy sanitizers, and live public-data extractors." />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="canonical" href="https://tanramisu.com/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tanramisu.com/" />
-  <meta property="og:title" content="Tanramisu — Deterministic Tools for Public Data &amp; Audit" />
-  <meta property="og:description" content="Deterministic billing reconciliation audits ($39), free offline zero-egress Excel/CSV privacy sanitizer with local restore, and 4 live public-data extractors." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tanramisu — Deterministic Tools for Public Data &amp; Audit" />
-  <meta name="twitter:description" content="Deterministic SQL billing audits, offline zero-egress Excel/CSV privacy sanitizer, and structured public-data extractors." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Tanramisu",
-    "url": "https://tanramisu.com",
-    "email": "onemonetone@gmail.com",
-    "sameAs": ["https://github.com/Tanramisu"],
-    "description": "Independent software and data studio building deterministic billing reconciliation audits, offline privacy tools, and public-data extractors."
-  }
-  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tanramisu is an independent software studio. Upload your store order and payout files to see where every dollar went—overcharged platform fees, missing payouts, real product profit, and tax-ready totals.">
+  <link rel="canonical" href="https://tanramisu.com/">
+  <title>Clear numbers for your online store · Tanramisu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <div class="brand-group">
-        <a class="brand" href="/">Tanramisu<span class="slash" aria-hidden="true"></span></a>
-        <span class="brand-sub">Software &amp; Data Studio</span>
+<body data-site="hub">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="https://tanramisu.com/">Tanramisu <span class="slash" aria-hidden="true">/</span></a><nav class="nav-links" aria-label="Tanramisu"><a href="/data/">Data</a><a href="/clean/">Clean</a><a data-nav="0" href="technical.html">Technical</a><a data-nav="1" href="privacy.html">Privacy</a><a data-nav="2" href="index.html#pricing">Pricing</a></nav><div class="nav-actions"><select id="language" data-nav="4" aria-label="Language"><option value="en">EN</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="de">DE</option><option value="es">ES</option></select><a class="btn ghost" data-nav="3" href="/data/#account">Log in / Account</a></div></div></header>
+<main>
+  <section class="wrap hero">
+    <div class="hero-top">
+      <div>
+        <h1 data-i18n data-en="Clear numbers for your online store." data-zh-cn="把店铺账单算清楚，一分钱都不糊涂。" data-ja="ネットショップのお金の流れを、すっきり。" data-de="Klare Zahlen für deinen Onlineshop." data-es="Cuentas claras para tu tienda online.">Clear numbers for your online store.</h1>
+        <p class="lead" data-i18n data-en="Tanramisu is an independent software studio. Upload your store order and payout files to see where every dollar went—overcharged platform fees, missing payouts, real product profit, and tax-ready totals." data-zh-cn="Tanramisu 是一家独立软件工作室。上传店铺的订单和回款表，看看每一分钱去了哪儿：平台多扣了多少、哪些款还没到账、商品到底赚多少，以及报税要用的汇总数字。" data-ja="Tanramisu は独立系ソフトウェアスタジオです。注文と入金のファイルをアップロードして、手数料の過払い、未入金、商品の実利益、税務用の合計を確認できます。" data-de="Tanramisu ist ein unabhängiges Softwarestudio. Lade Bestellungen und Auszahlungen hoch und sieh, wohin jeder Euro ging: zu hohe Gebühren, fehlende Auszahlungen, tatsächlicher Produktgewinn und Summen für die Steuer." data-es="Tanramisu es un estudio de software independiente. Sube los pedidos y pagos de tu tienda para ver adónde fue cada dólar: comisiones de más, pagos pendientes, beneficio real por producto y totales para impuestos.">Tanramisu is an independent software studio. Upload your store order and payout files to see where every dollar went—overcharged platform fees, missing payouts, real product profit, and tax-ready totals.</p>
       </div>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#products">Products</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#pricing">Pricing</a>
-        <a class="hide-sm" href="audit-demo.html">Sample Audit</a>
-        <a class="hide-sm" href="#about">About</a>
-        <a class="btn btn-sm" href="sanitizer.html">Offline Sanitizer</a>
-      </nav>
+      <svg class="hero-mark" viewBox="0 0 260 220" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="slashGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1C1B19" stop-opacity="0.14"/>
+            <stop offset="55%" stop-color="#1C1B19" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#1C1B19" stop-opacity="0.18"/>
+          </linearGradient>
+        </defs>
+        <polygon points="152,14 226,14 146,206 72,206" fill="url(#slashGrad)"/>
+        <line x1="18" y1="118" x2="244" y2="118" stroke="#1C1B19" stroke-opacity="0.32" stroke-width="1"/>
+        <line x1="152" y1="14" x2="72" y2="206" stroke="#1C1B19" stroke-opacity="0.28" stroke-width="1"/>
+        <rect x="208" y="88" width="18" height="4" rx="1" fill="#C8553D"/>
+        <circle cx="109" cy="118" r="2.5" fill="#1C1B19" fill-opacity="0.6"/>
+      </svg>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="hero-rule" aria-hidden="true"></div>
-          <h1>
-            Deterministic tools for working with public data and
-            <span class="mark-word">audit.<svg viewBox="0 0 180 14" fill="none" aria-hidden="true"><path d="M3 10.5C44 6.2 128 4.4 176 7.5" stroke="#C8E62E" stroke-width="5.2" stroke-linecap="round"/><path d="M12 12.2C64 9.5 132 8.2 168 10.1" stroke="#C8E62E" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/></svg></span>
-          </h1>
-          <p class="hero-lead">
-            Tanramisu builds verifiable SQL billing audits, zero-egress offline privacy tools, and structured public-data extractors. No store logins, no AI arithmetic — every figure traces back to its exact source row.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="#products">Explore Products <span aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="sanitizer.html">Try Free Offline Sanitizer</a>
-            <a class="link-arrow" href="audit-demo.html">Inspect Sample Audit</a>
-          </div>
-        </div>
-
-        <svg class="hero-art" viewBox="0 0 420 320" fill="none" role="img" aria-label="Architectural precision geometric diagram">
-          <defs>
-            <filter id="mineralGrain" x="0%" y="0%" width="100%" height="100%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="4" seed="11" result="noise"/>
-              <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0.55 0" in="noise" result="mono"/>
-              <feComposite in="mono" in2="SourceGraphic" operator="in"/>
-            </filter>
-            <linearGradient id="wedgeGrad" x1="160" y1="300" x2="360" y2="24" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1C1B19" stop-opacity="0.72"/>
-              <stop offset="52%" stop-color="#57534E" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#A8A29E" stop-opacity="0.16"/>
-            </linearGradient>
-            <clipPath id="wedgeClip">
-              <polygon points="156,304 286,20 388,20 264,304"/>
-            </clipPath>
-          </defs>
-          <!-- Textured mineral diagonal wedge -->
-          <polygon points="156,304 286,20 388,20 264,304" fill="url(#wedgeGrad)"/>
-          <g clip-path="url(#wedgeClip)">
-            <rect x="150" y="16" width="245" height="294" fill="#1C1B19" filter="url(#mineralGrain)" opacity="0.52"/>
-            <line x1="286" y1="20" x2="156" y2="304" stroke="#1C1B19" stroke-width="1.2" opacity="0.5"/>
-          </g>
-          <!-- Precision horizontal datum & registration ticks -->
-          <line x1="22" y1="184" x2="394" y2="184" stroke="#1C1B19" stroke-width="0.9" opacity="0.72"/>
-          <line x1="68" y1="180" x2="68" y2="188" stroke="#1C1B19" stroke-width="0.9" opacity="0.55"/>
-          <line x1="120" y1="181" x2="120" y2="187" stroke="#1C1B19" stroke-width="0.9" opacity="0.45"/>
-          <rect x="184" y="182.5" width="26" height="3" fill="#1C1B19" opacity="0.85"/>
-          <circle cx="242" cy="184" r="2.2" fill="#1C1B19" opacity="0.75"/>
-          <line x1="336" y1="180" x2="336" y2="188" stroke="#1C1B19" stroke-width="0.9" opacity="0.55"/>
-          <!-- Vermilion registration dash -->
-          <rect x="336" y="138" width="16" height="3.2" fill="#C8553D"/>
-        </svg>
-      </div>
-    </section>
-
-    <section id="products" class="section" style="padding-top:16px;">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title"><span class="slash" aria-hidden="true"></span>Products &amp; Services</h2>
-          <p class="section-sub">Software, data, and audit tooling for real-world use.</p>
-        </div>
-
-        <div class="pillars">
-          <article class="pillar">
-            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="13.5" y1="4.5" x2="10.5" y2="19.5"/>
-            </svg>
-            <div>
-              <h3>Billing Reconciliation Audit</h3>
-              <p>Deterministic DuckDB SQL audit of e-commerce &amp; livestream order and settlement files (<code>.xlsx</code> or <code>.csv</code>). Locates overcharged fees, missing payouts, uncompensated shipping insurance, and true SKU net profit by exact row number.</p>
-              <a class="link-arrow" href="audit-demo.html">View Sample Report <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <article class="pillar">
-            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/>
-            </svg>
-            <div>
-              <h3>Public Data Hub</h3>
-              <p>Four live Pay-Per-Event extractors on Apify Store (Shopify App Reviews, SEC EDGAR filings, UK Find a Tender OCDS, Wikipedia Diffs) plus a weekly structured UK Public Sector Tender Triage Digest.</p>
-              <a class="link-arrow" href="#extractors">Explore Extractors <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-
-          <article class="pillar">
-            <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l7.5 3v6c0 5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.5-7.5-9.5V6L12 3z"/><polyline points="9 12.2 11.2 14.4 15.5 9.8"/>
-            </svg>
-            <div>
-              <h3>Offline Privacy &amp; Verification</h3>
-              <p>Free browser-local Excel &amp; CSV sanitizer locked with <code>CSP: default-src 'none'</code>. Strip or replace sensitive fields with reversible local codes (<code>TOK-000001</code>) and restore returned reports offline.</p>
-              <a class="link-arrow" href="sanitizer.html">Open Offline Sanitizer <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy" class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title"><span class="slash" aria-hidden="true"></span>Optional Privacy Modes</h2>
-          <p class="section-sub">Never mandatory — choose direct zero-prep upload or keep PII strictly on your own machine.</p>
-        </div>
-
-        <div class="split-2">
-          <div class="editorial-panel">
-            <div>
-              <div class="panel-label">Option A · Default · Zero Manual Prep</div>
-              <h3>Direct Upload + Verifiable Shred Receipt</h3>
-              <p>Send standard order and settlement exports directly. Reconciliation runs in an isolated temporary directory via DuckDB SQL — raw files never enter a database and never touch an LLM.</p>
-              <ul class="clean-list">
-                <li>Temporary input files are overwritten with zero bytes (<code>fsync</code> + <code>unlink</code>) before your report is returned</li>
-                <li>Every audit embeds a <strong>Data Lifecycle Destruction Receipt</strong> with input SHA-256, zeroed byte count, and UTC timestamp</li>
-                <li>Full retention and deletion rules disclosed in our <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a></li>
-              </ul>
-            </div>
-            <div>
-              <a class="link-arrow" href="audit-demo.html#receipt">See a Real Destruction Receipt <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-
-          <div class="editorial-panel subtle">
-            <div>
-              <div class="panel-label">Option B · Optional · Zero-Egress Local Cleaning</div>
-              <h3>PII Never Leaves Your Computer</h3>
-              <p>For GDPR, PIPL, APPI, or internal compliance workflows. Clean <code>.xlsx</code>, <code>.xls</code>, <code>.ods</code>, or <code>.csv</code> locally in your browser before uploading — backed by an opt-in server-side PII Gate.</p>
-              <ul class="clean-list">
-                <li>Bundled locally with <strong>SheetJS CE</strong> + <strong>OpenRedaction Lite</strong> under <code>CSP: default-src 'none'</code> (0 outbound requests)</li>
-                <li>Handles US/UK/EU delimiters (<code>,</code> / <code>;</code> / tab), <code>UTF-8 / GB18030 / Shift-JIS / EUC-KR</code>, and warns on hidden Excel sheets</li>
-                <li><strong>Reversible Local Codes:</strong> replace names with <code>TOK-000001</code>, keep the key locally, and restore our returned report offline</li>
-                <li>Opt-in server-side <strong>HTTP 422 PII Gate</strong> scans uploads in memory and refuses uncleaned files before writing to disk</li>
-              </ul>
-            </div>
-            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
-              <a class="link-arrow" href="sanitizer.html">Launch Offline Sanitizer V2 <span aria-hidden="true">→</span></a>
-              <a class="link-arrow" href="local_sanitizer.py" download>Download Zero-Network CLI (.py)</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="extractors" class="section" style="padding-top:12px;">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="section-title"><span class="slash" aria-hidden="true"></span>Live Public Data Extractors</h2>
-          <p class="section-sub">Pay-Per-Event APIs running on Apify Store — clean schemas, incremental cursors, licensed public sources.</p>
-        </div>
-
-        <table class="ruled-table">
-          <thead>
-            <tr>
-              <th>Extractor</th>
-              <th>Source &amp; Method</th>
-              <th>Pricing</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <a class="actor-title" href="https://apify.com/flaky_snowstorm/shopify-app-review-painpoint-miner" target="_blank" rel="noopener">Shopify App Review &amp; Pain-Point Miner →</a>
-                <span class="actor-desc">Extracts public Shopify App Store reviews with 1–3 star filtering and deterministic pain-point tagging (pricing, bugs, support, churn).</span>
-              </td>
-              <td class="actor-desc">Public App Store pages · JSON/CSV</td>
-              <td class="num">$2.00 / 1k reviews</td>
-              <td><span class="pill-live">LIVE</span></td>
-            </tr>
-            <tr>
-              <td>
-                <a class="actor-title" href="https://apify.com/flaky_snowstorm/sec-edgar-filing-signal-monitor" target="_blank" rel="noopener">SEC EDGAR Filing Change &amp; Signal Monitor →</a>
-                <span class="actor-desc">Official <code>data.sec.gov</code> submissions (8-K, 10-K, 10-Q, Form 4) with <code>sinceDate</code> &amp; accession deduplication and 8-K item tags.</span>
-              </td>
-              <td class="actor-desc">Official SEC EDGAR JSON API</td>
-              <td class="num">$1.20 / 1k filings</td>
-              <td><span class="pill-live">LIVE</span></td>
-            </tr>
-            <tr>
-              <td>
-                <a class="actor-title" href="https://apify.com/flaky_snowstorm/uk-find-a-tender-signal-monitor" target="_blank" rel="noopener">UK Find a Tender Procurement Signal Monitor →</a>
-                <span class="actor-desc">Queries official UK Find a Tender OCDS 1.1.5 API with whole-word regex matching, CPV prefix filters, and OCID deduplication.</span>
-              </td>
-              <td class="actor-desc">UK Find a Tender (OGL v3.0)</td>
-              <td class="num">$2.00 / 1k tenders</td>
-              <td><span class="pill-live">LIVE</span></td>
-            </tr>
-            <tr>
-              <td>
-                <a class="actor-title" href="https://apify.com/flaky_snowstorm/wikipedia-revision-delta-monitor" target="_blank" rel="noopener">Wikipedia Multi-Language Revision Delta Monitor →</a>
-                <span class="actor-desc">Tracks multi-language watchlists against your revision cursor, returning strictly net-new edits and diff links with 429 backoff.</span>
-              </td>
-              <td class="actor-desc">Official MediaWiki Action API</td>
-              <td class="num">$0.85 / 1k edits</td>
-              <td><span class="pill-live">LIVE</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="pricing" class="section" style="padding-top:12px;">
-      <div class="wrap">
-        <div class="pricing-band">
-          <div class="pricing-intro">
-            <h2>Simple, transparent pricing.</h2>
-            <p>Start free locally. Pay only when you need a full audit or weekly feed.</p>
-          </div>
-
-          <div class="tier">
-            <div class="tier-name">Offline Sanitizer</div>
-            <div class="tier-price">$0 <span class="tier-unit">/ forever</span></div>
-            <p class="tier-desc">Browser-local <code>.xlsx</code>/<code>.csv</code> PII cleaner, 50+ country checks, reversible local vault. No account.</p>
-          </div>
-
-          <div class="tier">
-            <div class="tier-name">Billing Audit</div>
-            <div class="tier-price">$39 <span class="tier-unit">/ cycle</span></div>
-            <p class="tier-desc">Up to 50,000 rows per cycle. HTML + JSON report + Shred Receipt within 24h. 14-day full refund guarantee.</p>
-          </div>
-
-          <div class="tier">
-            <div class="tier-name">UK Tender Digest</div>
-            <div class="tier-price">$25 <span class="tier-unit">/ month</span></div>
-            <p class="tier-desc">Weekly OCDS v3.0 triage filtered by CPV, region, and stage. Markdown + JSON feed. Cancel anytime.</p>
-          </div>
-
-          <div class="pricing-cta">
-            <a class="btn" href="mailto:onemonetone@gmail.com?subject=Tanramisu%20Billing%20Audit%20($39)%20Order">Order Audit <span aria-hidden="true">→</span></a>
-            <div class="pricing-note">14-day full refund guarantee</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="wrap split-2">
-        <div>
-          <h2 class="section-title" style="margin-bottom:14px;"><span class="slash" aria-hidden="true"></span>About Tanramisu</h2>
-          <p style="margin:0 0 12px;color:var(--ink-soft);">
-            <strong>Tanramisu</strong> is an independent software and data engineering studio operated by Tan Yuyan (<a href="https://github.com/Tanramisu" target="_blank" rel="noopener" style="text-decoration:underline;">github.com/Tanramisu</a>). We build read-only analytical tools and licensed public-data automation where every output can be independently verified.
-          </p>
-          <p style="margin:0;color:var(--ink-muted);font-size:14px;">
-            Support, audit orders, data deletion, or refund requests: <a href="mailto:onemonetone@gmail.com" style="text-decoration:underline;">onemonetone@gmail.com</a> (typical response within 1 business day).
-          </p>
-        </div>
-        <div>
-          <div class="mono-box">
-            <strong>OPERATING BOUNDARIES</strong><br />
-            • Store Admin Logins Required : NO (read-only file exports only)<br />
-            • Customer Funds Custody      : NO (Merchant of Record checkout)<br />
-            • LLM Arithmetic on Money     : NO (100% deterministic DuckDB SQL)<br />
-            • Local Privacy Pre-Cleaning  : OPTIONAL (CSP default-src 'none')<br />
-            • Tax / Legal Representation  : NO (operational audit tooling)
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap foot-row">
-      <div>© 2026 Tanramisu · Independent Software &amp; Data Studio · <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a></div>
-      <div class="foot-links">
-        <a href="sanitizer.html">Offline Sanitizer</a>
-        <a href="audit-demo.html">Sample Audit</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="refund.html">Refund Policy</a>
-        <a href="https://github.com/Tanramisu" target="_blank" rel="noopener">GitHub</a>
-      </div>
+    <div class="grid three pricing" id="pricing">
+      <article class="tier"><h3><span data-i18n data-en="Free" data-zh-cn="免费" data-ja="無料" data-de="Kostenlos" data-es="Gratis">Free</span> <span class="price">$0</span></h3><p data-i18n data-en="Free offline cleaner, forever and unlimited. One free upload diagnosis per account." data-zh-cn="离线隐私清洗永久免费不限次。每个账号送 1 次免费上传诊断。" data-ja="オフラインのクリーニングは永久無料・無制限。アカウントごとにアップロード診断が1回無料。" data-de="Der Offline-Reiniger ist dauerhaft kostenlos und unbegrenzt. Eine kostenlose Upload-Diagnose pro Konto." data-es="Limpieza offline gratis e ilimitada para siempre. Un diagnóstico gratuito por cuenta.">Free offline cleaner, forever and unlimited. One free upload diagnosis per account.</p></article>
+      <article class="tier"><h3><span data-i18n data-en="Pay-Per-Audit" data-zh-cn="按次解锁" data-ja="都度払い" data-de="Pro Prüfung" data-es="Por auditoría">Pay-Per-Audit</span> <span class="price" data-i18n data-en="$10 / audit" data-zh-cn="$10 / 次" data-ja="$10 / 回" data-de="$10 / Prüfung" data-es="$10 / auditoría">$10 / audit</span></h3><p data-i18n data-en="Unlock the full report. Buy credits in batches and use them anytime. Same features as Monthly." data-zh-cn="按次解锁完整报告。次数可叠加购买、绑定账号永不过期。与包月功能完全一致。" data-ja="完全版レポートを1回ずつ利用。回数券は追加購入でき、有効期限なし。月額プランと同じ機能。" data-de="Vollständiger Bericht pro Prüfung. Guthaben lässt sich aufstocken und verfällt nie. Gleiche Funktionen wie im Monatsabo." data-es="Informe completo por auditoría. Acumula créditos sin caducidad. Las mismas funciones que el plan mensual.">Unlock the full report. Buy credits in batches and use them anytime. Same features as Monthly.</p></article>
+      <article class="tier"><h3><span data-i18n data-en="Monthly" data-zh-cn="包月无限" data-ja="月額プラン" data-de="Monatsabo" data-es="Mensual">Monthly</span> <span class="price" data-i18n data-en="$100 / month" data-zh-cn="$100 / 月" data-ja="$100 / 月" data-de="$100 / Monat" data-es="$100 / mes">$100 / month</span></h3><p data-i18n data-en="Unlimited audits and rows, with every feature included. For multiple stores and busy teams." data-zh-cn="不限次数、不限行数，全功能一致，适合多店铺与高频团队。" data-ja="監査・行数ともに無制限。全機能を利用でき、複数店舗や頻繁に使うチームに最適。" data-de="Unbegrenzte Prüfungen und Zeilen mit allen Funktionen. Für mehrere Shops und Teams mit hohem Bedarf." data-es="Auditorías y filas ilimitadas, con todas las funciones. Para varias tiendas y equipos con mucho volumen.">Unlimited audits and rows, with every feature included. For multiple stores and busy teams.</p></article>
     </div>
-  </footer>
+    <div class="actions">
+      <a class="btn" href="/data/" data-i18n data-en="Open Data Platform →" data-zh-cn="打开数据平台 →" data-ja="データを確認 →" data-de="Datenplattform öffnen →" data-es="Abrir plataforma de datos →">Open Data Platform →</a>
+      <a class="btn ghost" href="/clean/" data-i18n data-en="Free Offline Cleaner" data-zh-cn="免费离线清洗" data-ja="無料オフラインクリーナー" data-de="Kostenloser Offline-Reiniger" data-es="Limpiador offline gratis">Free Offline Cleaner</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n data-en="What you can see" data-zh-cn="你能看到什么" data-ja="確認できること" data-de="Was du siehst" data-es="Qué puedes ver">What you can see</h2>
+      <ul class="feature-list">
+        <li data-i18n data-en="Where your money went: fees, refunds, fulfilment and ads" data-zh-cn="钱花在哪：平台费用、退款、履约和投流" data-ja="手数料・返金・配送・広告の内訳" data-de="Gebühren, Erstattungen, Versand und Werbung" data-es="Comisiones, devoluciones, envíos y publicidad">Where your money went: fees, refunds, fulfilment and ads</li>
+        <li data-i18n data-en="The rows with overcharges and missing payouts" data-zh-cn="多扣费与漏回款所在的原表行号" data-ja="過払い・未入金がある行" data-de="Zeilen mit zu hohen Gebühren und fehlenden Zahlungen" data-es="Filas con cobros de más y pagos faltantes">The rows with overcharges and missing payouts</li>
+        <li data-i18n data-en="Actual profit or loss for each product" data-zh-cn="每个 SKU 的真实盈亏" data-ja="SKU ごとの実損益" data-de="Tatsächlicher Gewinn oder Verlust je SKU" data-es="Ganancia o pérdida real por SKU">Actual profit or loss for each product</li>
+        <li data-i18n data-en="When payouts arrive and what is still in transit" data-zh-cn="回款账期和仍在途的资金" data-ja="入金日数と未精算額" data-de="Auszahlungsdauer und ausstehende Gelder" data-es="Plazos y pagos pendientes">When payouts arrive and what is still in transit</li>
+        <li data-i18n data-en="Repeat returns grouped by buyer code" data-zh-cn="按买家代号聚类的高频退货" data-ja="購入者コード別の頻繁な返品" data-de="Häufige Retouren nach Kundencode" data-es="Devoluciones frecuentes por código de comprador">Repeat returns grouped by buyer code</li>
+        <li data-i18n data-en="Tax-ready totals by country or region" data-zh-cn="按国家和地区汇总的税务数据" data-ja="国・地域別の税務集計" data-de="Steuersummen je Land oder Region" data-es="Totales fiscales por país o región">Tax-ready totals by country or region</li>
+      </ul>
+      <div class="actions"><a href="audit-demo.html"><span data-i18n data-en="View sample report →" data-zh-cn="查看示例报告 →" data-ja="レポート例 →" data-de="Beispielbericht →" data-es="Informe de ejemplo →">View sample report →</span></a> <a href="technical.html"><span data-i18n data-en="Read full technical details →" data-zh-cn="阅读完整技术细节 →" data-ja="技術の詳細 →" data-de="Technische Details →" data-es="Detalles técnicos →">Read full technical details →</span></a></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n data-en="Two privacy options. Your choice." data-zh-cn="两种隐私方式，由你自由选" data-ja="選べる2つのプライバシー設定" data-de="Zwei Wege für deine Daten" data-es="Dos opciones de privacidad">Two privacy options. Your choice.</h2>
+      <div class="grid">
+        <article><h3 data-i18n data-en="Upload and get a destruction receipt" data-zh-cn="直接上传，算完即毁并附回执" data-ja="アップロードして削除記録を受け取る" data-de="Hochladen und Löschbeleg erhalten" data-es="Sube tus archivos y recibe un comprobante de borrado">Upload and get a destruction receipt</h3><p data-i18n data-en="Send your exports. We calculate the report, destroy the input files and return the receipt." data-zh-cn="上传导出的账单，系统算完即销毁原始文件，并随报告附上销毁回执。" data-ja="エクスポートを送信すると、集計後に入力ファイルを削除し、記録を返します。" data-de="Lade deine Exporte hoch. Nach der Auswertung werden die Dateien gelöscht. Der Bericht enthält den Löschbeleg." data-es="Envía tus archivos. Calculamos el informe, destruimos los archivos y entregamos el comprobante.">Send your exports. We calculate the report, destroy the input files and return the receipt.</p></article>
+        <article><h3 data-i18n data-en="Clean files on your computer first" data-zh-cn="先在本机免费清洗" data-ja="先に端末でファイルをクリーニング" data-de="Dateien zuerst lokal bereinigen" data-es="Limpia los archivos primero en tu equipo">Clean files on your computer first</h3><p data-i18n data-en="Use the free offline cleaner to remove private fields or replace them with codes, then upload the cleaned files." data-zh-cn="用免费离线工具删除隐私字段或换成代号，再上传清洗后的文件。" data-ja="無料オフラインツールで個人情報を削除するかコードに置き換え、処理済みファイルを送信します。" data-de="Entferne private Felder offline oder ersetze sie durch Codes. Lade anschließend die bereinigten Dateien hoch." data-es="Usa el limpiador offline gratuito para quitar datos privados o reemplazarlos por códigos antes de subir los archivos.">Use the free offline cleaner to remove private fields or replace them with codes, then upload the cleaned files.</p></article>
+      </div>
+      <a href="privacy.html"><span data-i18n data-en="Read full privacy policy →" data-zh-cn="阅读完整隐私政策 →" data-ja="プライバシーポリシー →" data-de="Datenschutzerklärung lesen →" data-es="Leer la política de privacidad →">Read full privacy policy →</span></a>
+    </div>
+  </section>
+  <section class="section" id="public-data">
+    <div class="wrap"><h2 data-i18n data-en="Public data tools" data-zh-cn="公开数据小工具" data-ja="公開データツール" data-de="Öffentliche Datentools" data-es="Herramientas de datos públicos">Public data tools</h2>
+      <ul class="tools">
+        <li><a href="https://apify.com/flaky_snowstorm/shopify-app-review-painpoint-miner">Shopify App Review Miner →</a><span class="numeric muted">$2.00 / 1k reviews</span></li>
+        <li><a href="https://apify.com/flaky_snowstorm/sec-edgar-filing-signal-monitor">SEC EDGAR Filing Monitor →</a><span class="numeric muted">$1.20 / 1k filings</span></li>
+        <li><a href="https://apify.com/flaky_snowstorm/uk-find-a-tender-signal-monitor">UK Procurement Signal Monitor →</a><span class="numeric muted">$2.00 / 1k tenders</span></li>
+        <li><a href="https://apify.com/flaky_snowstorm/wikipedia-revision-delta-monitor">Wikipedia Revision Monitor →</a><span class="numeric muted">$0.85 / 1k edits</span></li>
+      </ul>
+      <p><a href="https://www.find-tender.service.gov.uk/Search"><span data-i18n data-en="Monitor UK public tenders →" data-zh-cn="查看英国公共招标 →" data-ja="英国の公共調達を確認 →" data-de="Britische Ausschreibungen ansehen →" data-es="Ver licitaciones públicas del Reino Unido →">Monitor UK public tenders →</span></a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap foot-links"><span>© Tanramisu · Tan Yuyan</span><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="/data/#support">Support</a></div></footer>
 </body>
 </html>

@@ -1,46 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Tanramisu</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="/privacy.html">
+  <title>Privacy policy · Tanramisu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap nav">
-      <div class="brand-group">
-        <a class="brand" href="/">Tanramisu<span class="slash" aria-hidden="true"></span></a>
-        <span class="brand-sub">Software &amp; Data Studio</span>
-      </div>
-      <nav class="nav-links"><a href="/">Home</a><a href="sanitizer.html">Offline Sanitizer</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></nav>
-    </div>
-  </header>
-  <main class="read-wrap">
-    <a class="link-arrow" href="/">← Back to Tanramisu</a>
-    <h1>Privacy Policy</h1>
-    <div class="read-meta">Effective Date: December 4, 2026 · Contact: onemonetone@gmail.com</div>
-
-    <h2>1. Information We Collect</h2>
-    <ul class="clean-list">
-      <li><strong>Order &amp; Contact Information:</strong> Your name, email address, and order metadata received from our Merchant of Record payment processor (Dodo Payments / Creem) to fulfill your purchase and provide support.</li>
-      <li><strong>Uploaded Reconciliation Files:</strong> Order and settlement files (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>) voluntarily provided by you solely to generate your reconciliation audit report.</li>
-    </ul>
-
-    <h2>2. Optional Dual-Mode Data Lifecycle</h2>
-    <p>Local pre-cleaning is optional, never mandatory. Customers choose between two technically enforced handling modes:</p>
-    <ul class="clean-list">
-      <li><strong>Option A — Direct Upload (Managed Ephemeral, Default):</strong> Uploaded files are hashed (SHA-256), processed strictly in an isolated temporary directory by deterministic DuckDB SQL (never written to a persistent database, never sent to external AI/LLM APIs), and immediately overwritten with zero bytes (<code>fsync</code> + <code>unlink</code>) before the audit report is returned. A verifiable <em>Data Lifecycle Destruction Receipt</em> recording file hash, zeroed byte count, and UTC timestamp is embedded in every report. Emailed attachments are purged within 7 days of delivery or immediately upon request.</li>
-      <li><strong>Option B — Zero-Egress Local Sanitization (Optional):</strong> Customers strip or replace buyer names, phone numbers, addresses, emails, and ID numbers on their own computer using our <a href="sanitizer.html" style="text-decoration:underline;">Offline Excel &amp; CSV Privacy Sanitizer</a> (protected by <code>Content-Security-Policy: default-src 'none'</code>). Reversible token keys (<code>TOK-000001</code>) stay strictly on your device. When Option B is selected, our intake server runs an in-memory PII Gate before disk write and rejects (HTTP 422) any file containing detectable PII.</li>
-    </ul>
-
-    <h2>3. No Model Training &amp; Payment Isolation</h2>
-    <p>We never sell, rent, or use customer files to train AI models. Payment card details are processed exclusively by our Merchant of Record partner and never touch Tanramisu servers.</p>
-
-    <h2>4. Your Rights</h2>
-    <p>You may request access to, correction of, or deletion of your data at any time by emailing <a href="mailto:onemonetone@gmail.com" style="text-decoration:underline;">onemonetone@gmail.com</a>.</p>
-  </main>
+<body data-site="hub">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="https://tanramisu.com/">Tanramisu <span class="slash" aria-hidden="true">/</span></a><nav class="nav-links" aria-label="Tanramisu"><a href="/data/">Data</a><a href="/clean/">Clean</a><a data-nav="0" href="technical.html">Technical</a><a data-nav="1" href="privacy.html">Privacy</a><a data-nav="2" href="index.html#pricing">Pricing</a></nav><div class="nav-actions"><select id="language" data-nav="4" aria-label="Language"><option value="en">EN</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="de">DE</option><option value="es">ES</option></select><a class="btn ghost" data-nav="3" href="/data/#account">Log in / Account</a></div></div></header>
+<main class="wrap reading hero">
+  <h1>Privacy policy</h1>
+  <p class="lead">Choose how your files reach the audit service.</p>
+  <section class="section"><h2>Direct upload</h2><p>The service uses your order and payout exports to calculate your report in temporary storage. It overwrites and removes the temporary input files after processing. Your report includes a destruction receipt with SHA-256, overwritten byte counts and UTC timestamps.</p></section>
+  <section class="section"><h2>Local cleaning and strict privacy</h2><p>The offline cleaner reads files on your device. Remove sensitive columns or replace values with codes. Keep the private key on your device for local restoration and consistent codes across reporting periods. In the Data workspace, strict privacy screens the cleaned exports in memory before writing temporary files.</p><a href="/clean/">Open the offline cleaner →</a></section>
+  <section class="section"><h2>Accounts, orders and reports</h2><p>Tanramisu uses account details to sign you in, maintain audit credits and subscriptions, and show your order and report history. Dodo Payments handles checkout and payment details. Support and refund requests use the contact and order details you submit.</p><p>For access, correction or deletion requests, contact <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a>.</p></section>
+</main>
+<footer class="site-footer"><div class="wrap foot-links"><span>© Tanramisu · Tan Yuyan</span><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="/data/#support">Support</a></div></footer>
 </body>
 </html>

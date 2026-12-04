@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="turnstile-sitekey" content="">
+  <base href="/data/">
+  <link rel="canonical" href="/data/">
+  <title>Store audit workspace · Tanramisu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body data-site="data">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="https://tanramisu.com/">Tanramisu <span class="slash" aria-hidden="true">/</span></a><nav class="nav-links" aria-label="Tanramisu"><a href="/data/" aria-current="page">Data</a><a href="/clean/">Clean</a><a data-nav="0" href="/technical.html">Technical</a><a data-nav="1" href="/privacy.html">Privacy</a><a data-nav="2" href="/#pricing">Pricing</a></nav><div class="nav-actions"><select id="language" data-nav="4" aria-label="Language"><option value="en">EN</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="de">DE</option><option value="es">ES</option></select><a class="btn ghost" data-nav="3" href="#account">Log in / Account</a></div></div></header>
+<main class="wrap hero">
+  <h1 data-i18n data-en="Store audit workspace" data-zh-cn="店铺核账工作台" data-ja="店舗の照合作業" data-de="Shop-Abrechnungsprüfung" data-es="Auditoría de tu tienda">Store audit workspace</h1>
+  <p class="lead" data-i18n data-en="Match your orders to payouts and see what your store keeps." data-zh-cn="对照订单和回款，看看店铺实际赚了多少。" data-ja="注文と入金を照合して、店舗にいくら残るか確認します。" data-de="Gleiche Bestellungen mit Auszahlungen ab und sieh, was deinem Shop bleibt." data-es="Cruza pedidos y pagos para ver cuánto gana tu tienda.">Match your orders to payouts and see what your store keeps.</p>
+  <div class="tabs" id="workspace-tabs" role="tablist" aria-label="Workspace">
+    <button type="button" id="tab-audit" role="tab" aria-controls="audit" aria-selected="true" tabindex="0" data-i18n data-en="Upload" data-zh-cn="上传" data-ja="アップロード" data-de="Upload" data-es="Cargar">Upload</button>
+    <button type="button" id="tab-report" role="tab" aria-controls="report" aria-selected="false" tabindex="-1" data-i18n data-en="Report" data-zh-cn="报告" data-ja="レポート" data-de="Bericht" data-es="Informe">Report</button>
+    <button type="button" id="tab-billing" role="tab" aria-controls="billing" aria-selected="false" tabindex="-1" data-i18n data-en="Buy &amp; manage" data-zh-cn="购买与管理" data-ja="購入・管理" data-de="Kauf &amp; Verwaltung" data-es="Compra y gestión">Buy &amp; manage</button>
+    <button type="button" id="tab-history" role="tab" aria-controls="history" aria-selected="false" tabindex="-1" data-i18n data-en="History" data-zh-cn="历史" data-ja="履歴" data-de="Verlauf" data-es="Historial">History</button>
+    <button type="button" id="tab-support" role="tab" aria-controls="support" aria-selected="false" tabindex="-1" data-i18n data-en="Support &amp; refunds" data-zh-cn="售后与退款" data-ja="サポート・返金" data-de="Support &amp; Erstattung" data-es="Soporte y reembolsos">Support &amp; refunds</button>
+  </div>
+  <p class="status" id="workspace-status" role="status"></p>
+  <section class="section" id="audit">
+    <h2 data-i18n data-en="Add your exports" data-zh-cn="添加导出的账单" data-ja="ファイルを追加" data-de="Exporte hinzufügen" data-es="Añade tus archivos">Add your exports</h2>
+    <form class="stack" id="audit-form">
+      <div class="grid">
+        <label class="drop" data-drop="orders"><strong data-i18n data-en="Orders · choose or drop a file" data-zh-cn="订单表 · 选择或拖入文件" data-ja="注文 · ファイルを選択かドロップ" data-de="Bestellungen · Datei auswählen oder ablegen" data-es="Pedidos · elige o arrastra un archivo">Orders · choose or drop a file</strong><small class="muted">XLSX · CSV · TSV</small><input id="orders" name="orders" type="file" required accept=".xlsx,.csv,.tsv"></label>
+        <label class="drop" data-drop="settlements"><strong data-i18n data-en="Payouts · choose or drop a file" data-zh-cn="结算流水 · 选择或拖入文件" data-ja="入金 · ファイルを選択かドロップ" data-de="Auszahlungen · Datei auswählen oder ablegen" data-es="Pagos · elige o arrastra un archivo">Payouts · choose or drop a file</strong><small class="muted">XLSX · CSV · TSV</small><input id="settlements" name="settlements" type="file" required accept=".xlsx,.csv,.tsv"></label>
+      </div>
+      <div class="actions"><label class="field"><span data-i18n data-en="Platform preset" data-zh-cn="平台预设" data-ja="プラットフォーム" data-de="Plattform" data-es="Plataforma">Platform preset</span><select name="platform"><option value="auto">Auto</option><option value="shopify">Shopify</option><option value="amazon">Amazon</option><option value="tiktok_shop">TikTok Shop</option><option value="shopee">Shopee</option><option value="douyin">抖店</option><option value="taobao">淘宝</option></select></label>
+        <label class="field"><span data-i18n data-en="Buyer code column number (optional)" data-zh-cn="买家代号所在列号（选填）">Buyer code column number (optional)</span><input name="buyer_token_column" type="number" min="1" max="9999" step="1" placeholder="1"></label></div>
+      <div class="stack panel">
+        <p data-i18n data-en="Direct upload includes a destruction receipt with your report." data-zh-cn="默认直接上传，算完即毁，报告附销毁回执。" data-ja="直接アップロードでは、削除記録をレポートに添付します。" data-de="Beim direkten Upload enthält der Bericht einen Löschbeleg." data-es="La carga directa incluye un comprobante de borrado en tu informe.">Direct upload includes a destruction receipt with your report.</p>
+        <label><input name="strict" id="strict" type="checkbox"> <span data-i18n data-en="Strict privacy · accept cleaned files only" data-zh-cn="严格隐私门禁 · 仅接收已清洗文件" data-ja="厳格モード · 処理済みファイルのみ" data-de="Strenger Datenschutz · nur bereinigte Dateien" data-es="Privacidad estricta · solo archivos limpios">Strict privacy · accept cleaned files only</span></label>
+        <div class="actions"><a class="btn ghost" href="local_sanitizer.py" download><span data-i18n data-en="Download offline cleaner (.py)" data-zh-cn="下载离线清洗工具 (.py)" data-ja="オフラインクリーナー (.py)" data-de="Offline-Reiniger herunterladen (.py)" data-es="Descargar limpiador offline (.py)">Download offline cleaner (.py)</span></a><a href="/clean/"><span data-i18n data-en="View technical details →" data-zh-cn="查看技术详情 →" data-ja="技術の詳細 →" data-de="Technische Details →" data-es="Detalles técnicos →">View technical details →</span></a></div>
+      </div>
+      <label><input type="checkbox" name="remember_report"> <span data-i18n data-en="Keep a copy in report history on this device" data-zh-cn="将报告副本保存在此设备的报告历史中">Keep a copy in report history on this device</span></label>
+      <div class="actions"><button class="btn" type="submit" data-i18n data-en="Run audit" data-zh-cn="开始核账" data-ja="監査を開始" data-de="Prüfung starten" data-es="Iniciar auditoría">Run audit</button><button type="button" class="btn ghost" id="open-demo" data-i18n data-en="Open sample report" data-zh-cn="打开示例报告" data-ja="サンプルを見る" data-de="Beispielbericht öffnen" data-es="Abrir informe de ejemplo">Open sample report</button></div>
+      <p class="status" id="audit-status" role="status"></p>
+    </form>
+  </section>
+  <section id="report" class="section" hidden><h2 data-i18n data-en="Audit report" data-zh-cn="核账报告" data-ja="監査レポート" data-de="Prüfbericht" data-es="Informe de auditoría">Audit report</h2><p id="report-source" class="eyebrow"></p><div class="actions"><button type="button" class="btn ghost" id="print-report">Print / PDF</button><button type="button" class="btn ghost" id="download-report">Download JSON</button></div><details class="receipt" id="receipt"><summary><span data-i18n data-en="Destruction receipt" data-zh-cn="销毁回执" data-ja="削除記録" data-de="Löschbeleg" data-es="Comprobante de borrado">Destruction receipt</span></summary><pre></pre></details><div class="tabs" id="report-tabs" role="tablist" aria-label="Report sections"></div><div id="report-panels"></div></section>
+  <section class="section" id="billing" hidden>
+    <h2 data-i18n data-en="Buy &amp; manage" data-zh-cn="购买与管理" data-ja="購入・管理" data-de="Kauf &amp; Verwaltung" data-es="Compra y gestión">Buy &amp; manage</h2>
+    <div class="grid">
+      <form id="checkout" class="panel stack">
+        <h3>Pay-Per-Audit</h3><p>Credits stay on your account and never expire.</p>
+        <label class="field">Audit credits<select id="quantity" name="quantity"><option value="1">1 · $10</option><option value="3">3 · $30</option><option value="5">5 · $50</option><option value="10">10 · $100</option></select></label>
+        <button class="btn" name="plan" value="credit_pack" type="submit">Buy credits</button>
+      </form>
+      <form id="subscription" class="panel stack">
+        <h3>Monthly <span class="price">$100 / month</span></h3>
+        <p>Unlimited audits and rows. All audit features included.</p>
+        <button class="btn" name="plan" value="subscription" type="submit">Start monthly plan</button>
+      </form>
+    </div>
+    <p><button type="button" class="btn ghost" id="portal">Manage subscription & billing</button></p>
+    <p class="status" id="billing-status" role="status"></p>
+  </section>
+  <section class="section" id="history" hidden>
+    <h2 data-i18n data-en="Order &amp; report history" data-zh-cn="订单与报告历史" data-ja="注文・レポート履歴" data-de="Bestellungen und Berichte" data-es="Historial de pedidos e informes">Order &amp; report history</h2>
+    <div class="actions"><button class="btn ghost" id="history-refresh" type="button">Refresh history</button></div>
+    <p class="status" id="history-status" role="status"></p>
+    <div class="grid">
+      <div><h3>Orders</h3><div id="order-list"></div></div>
+      <div><h3>Reports</h3><div id="report-list"></div></div>
+    </div>
+  </section>
+  <section class="section" id="support" hidden>
+    <h2 data-i18n data-en="Support &amp; refunds" data-zh-cn="售后与退款" data-ja="サポート・返金" data-de="Support &amp; Erstattungen" data-es="Soporte y reembolsos">Support &amp; refunds</h2>
+    <div class="grid">
+      <form id="ticket" class="panel stack"><h3>Support ticket</h3><label class="field">Subject<input name="subject" required maxlength="160"></label><label class="field">Order ID (optional)<input name="order_id" maxlength="64"></label><label class="field">Message<textarea name="message" required maxlength="3800" rows="4"></textarea></label><button class="btn" type="submit">Send ticket</button><p class="status" role="status"></p></form>
+      <form id="refund-request" class="panel stack"><h3>Refund request</h3><label class="field">Order ID<input name="order_id" list="refund-orders" required maxlength="64"></label><datalist id="refund-orders"></datalist><label class="field">Reason<textarea name="reason" required maxlength="4000" rows="4"></textarea></label><a href="/refund.html">Read the refund policy →</a><button class="btn" type="submit" data-msg="support.requestRefund">Request refund</button><p class="status" role="status"></p></form>
+    </div>
+  </section>
+</main>
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <form method="dialog"><button class="btn ghost close" aria-label="Close account">×</button></form>
+  <h2 id="account-title" data-i18n data-en="Your account" data-zh-cn="你的账号" data-ja="アカウント" data-de="Dein Konto" data-es="Tu cuenta">Your account</h2>
+  <p class="status" id="account-status" role="status"></p>
+  <div class="stack" id="sign-in">
+    <div id="verification"></div>
+    <div class="actions" id="providers">
+      <button class="btn ghost" type="button" data-provider="google">Google</button>
+      <button class="btn ghost" type="button" data-provider="github">GitHub</button>
+      <button class="btn ghost" type="button" data-provider="microsoft">Microsoft</button>
+    </div>
+    <form class="stack" id="otp-request">
+      <label class="field"><span data-i18n data-en="Email" data-zh-cn="邮箱" data-ja="メール" data-de="E-Mail" data-es="Correo electrónico">Email</span><input type="email" name="email" required autocomplete="email"></label>
+      <button class="btn ghost" type="submit" data-i18n data-en="Send six-digit code" data-zh-cn="发送 6 位验证码" data-ja="6 桁のコードを送信" data-de="Sechsstelligen Code senden" data-es="Enviar código de seis dígitos">Send six-digit code</button>
+    </form>
+    <form class="stack" id="otp-verify" hidden>
+      <label class="field"><span data-i18n data-en="Six-digit code" data-zh-cn="6 位验证码" data-ja="6 桁のコード" data-de="Sechsstelliger Code" data-es="Código de seis dígitos">Six-digit code</span><input name="code" required autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6"></label>
+      <button class="btn" type="submit" data-i18n data-en="Verify and sign in" data-zh-cn="验证并登录" data-ja="確認してログイン" data-de="Bestätigen und anmelden" data-es="Verificar e iniciar sesión">Verify and sign in</button>
+    </form>
+  </div>
+  <div class="stack" id="account-details" hidden>
+    <strong id="account-email"></strong>
+    <dl id="account-balances"></dl>
+    <button class="btn ghost" type="button" id="sign-out">Sign out</button>
+  </div>
+</dialog>
+<footer class="site-footer"><div class="wrap foot-links"><span>© Tanramisu · Tan Yuyan</span><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="#support">Support</a></div></footer>
+</body>
+</html>

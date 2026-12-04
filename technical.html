@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="/technical.html">
+  <title>Technical details · Tanramisu</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+
+</head>
+<body data-site="hub">
+<header class="site-header"><div class="wrap nav"><a class="brand" href="https://tanramisu.com/">Tanramisu <span class="slash" aria-hidden="true">/</span></a><nav class="nav-links" aria-label="Tanramisu"><a href="/data/">Data</a><a href="/clean/">Clean</a><a data-nav="0" href="technical.html">Technical</a><a data-nav="1" href="privacy.html">Privacy</a><a data-nav="2" href="index.html#pricing">Pricing</a></nav><div class="nav-actions"><select id="language" data-nav="4" aria-label="Language"><option value="en">EN</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="de">DE</option><option value="es">ES</option></select><a class="btn ghost" data-nav="3" href="/data/#account">Log in / Account</a></div></div></header>
+<main class="wrap reading hero">
+  <h1>Technical details</h1>
+  <p class="lead">How your order and payout exports become a report you can trace back to the original spreadsheet.</p>
+  <section class="section"><h2>How the audit is calculated</h2>
+    <p>The Data workspace sends your exports to the audit service. The service normalizes headers, amounts and dates, keeps the original row numbers, and reconciles order and payout events in DuckDB. It groups charges by order, SKU and event type. One order can have multiple payout, refund or adjustment rows.</p>
+    <p>Six report views cover exceptions by source row, the cost breakdown, true SKU profit, cash flow and payout timing, return clusters by buyer code, and tax-ready totals. The cost breakdown starts with gross sales and accounts for refunds, cost of goods, platform and payment fees, fulfilment and advertising.</p>
+    <a href="audit-demo.html">Open the sample report →</a>
+  </section>
+  <section class="section"><h2>Platform presets</h2>
+    <p>Use Auto to detect headers or select a preset. Export your order and payout files for the same reporting period in XLSX, CSV or TSV.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Preset</th><th scope="col">Orders</th><th scope="col">Payouts</th></tr></thead><tbody>
+      <tr><td>Shopify</td><td>Orders export</td><td>Shopify Payments transactions</td></tr>
+      <tr><td>Amazon</td><td>All Orders</td><td>Settlement report</td></tr>
+      <tr><td>TikTok Shop</td><td>Order export</td><td>Settlement details</td></tr>
+      <tr><td>Shopee</td><td>Order report</td><td>Income details</td></tr>
+      <tr><td>抖店</td><td>订单明细</td><td>结算账单</td></tr>
+      <tr><td>淘宝</td><td>交易订单</td><td>支付宝结算明细</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="section"><h2>Tax totals</h2>
+    <p>The report groups taxable sales by destination, currency and reporting period. It keeps marketplace tax collected and seller-side estimated amounts in separate columns and compares tracked sales with the registration thresholds applicable to each rule. Use the grouped totals alongside the source orders when preparing filings.</p>
+  </section>
+  <section class="section"><h2>Destruction receipt</h2>
+    <p>For direct uploads, the service hashes the original files, processes them in an isolated temporary directory, overwrites the temporary input files with zero bytes, flushes the writes with <code>fsync</code>, then removes the files. The receipt records the SHA-256, overwritten bytes and UTC timestamp for each input.</p>
+    <p>Strict privacy checks cleaned files in memory before they reach temporary storage. Use the same local private key across months to preserve your buyer codes.</p>
+    <a href="privacy.html">Read the privacy policy →</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap foot-links"><span>© Tanramisu · Tan Yuyan</span><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="/data/#support">Support</a></div></footer>
+</body>
+</html>
