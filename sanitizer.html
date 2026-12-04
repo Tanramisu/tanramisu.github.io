@@ -4,114 +4,163 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;" />
-  <title>Offline Local Excel &amp; CSV Privacy Sanitizer V2 — Tanramisu</title>
+  <title>Offline Excel &amp; CSV Privacy Sanitizer — Tanramisu</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
-    :root { --bg:#fafaf9; --card:#ffffff; --ink:#171717; --muted:#525252; --line:#e5e5e5; --accent:#0f766e; --good:#15803d; --warn:#b45309; --bad:#b91c1c; }
+    :root {
+      --paper:#f9f7f3; --paper-alt:#f3f0e9; --card:#fcfbf8; --ink:#1c1b19;
+      --ink-soft:#4a4843; --muted:#6e6a63; --rule:#dcd7cd; --rule-strong:#c5bfb3;
+      --lime:#c8e62e; --lime-wash:#eef7bf; --vermilion:#c8553d;
+      --good:#1f6b45; --good-bg:#edf7f1; --warn:#92400e; --warn-bg:#fffbeb;
+      --bad:#9e2a2b; --bad-bg:#fdf1f1;
+      --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
-    .wrap { max-width:980px; margin:0 auto; padding:32px 24px 64px; }
-    a { color:var(--accent); text-decoration:none; }
+    ::selection { background:var(--lime-wash); color:var(--ink); }
+    body {
+      margin:0; background-color:var(--paper);
+      background-image:radial-gradient(rgba(28,27,25,0.025) 1px, transparent 0);
+      background-size:24px 24px; color:var(--ink);
+      font:400 15px/1.65 var(--sans); -webkit-font-smoothing:antialiased;
+    }
+    a { color:var(--ink); text-decoration:none; }
     a:hover { text-decoration:underline; }
-    .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--good); background:#f0fdf4; border:1px solid #bbf7d0; padding:3px 10px; border-radius:999px; }
-    h1 { margin:12px 0 8px; font-size:28px; letter-spacing:-0.02em; }
-    p.lead { color:var(--muted); margin:0 0 22px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px; margin-bottom:20px; }
-    .csp-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:14px 16px; font-size:13.5px; color:#14532d; margin-bottom:20px; }
-    .warn-box { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; font-size:13.5px; color:#92400e; margin-top:14px; display:none; }
-    label { display:block; font-size:13.5px; font-weight:600; margin-bottom:8px; }
-    input[type=file] { width:100%; padding:14px; border:1px dashed #a3a3a3; border-radius:8px; background:#fafaf9; }
-    .meta-bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:12.5px; }
-    .chip { background:#f5f5f4; border:1px solid var(--line); border-radius:6px; padding:3px 9px; color:#404040; }
-    .cols { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; margin-top:12px; }
-    .col-item { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:8px; }
-    .col-item.pii { border-color:#fca5a5; background:#fef2f2; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 28px; }
+    header { border-bottom:1px solid var(--rule); background:rgba(249,247,243,0.95); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:70px; gap:16px; }
+    .brand { font-family:var(--serif); font-weight:600; font-size:22px; letter-spacing:-0.02em; display:inline-flex; align-items:center; gap:8px; }
+    .slash { display:inline-block; width:2.5px; height:16px; background:var(--lime); transform:rotate(22deg); border-radius:1px; }
+    .nav-right { display:flex; align-items:center; gap:14px; font-size:13.5px; }
+    .lang-btn { font:500 12.5px/1 var(--mono); padding:6px 11px; border:1px solid var(--rule-strong); border-radius:5px; background:var(--card); color:var(--ink); cursor:pointer; }
+    .lang-btn:hover { border-color:var(--ink); }
+    main { padding:38px 0 72px; }
+    .hero-rule { width:56px; height:1.5px; background:var(--ink); margin-bottom:18px; }
+    h1 { margin:0 0 10px; font-family:var(--serif); font-weight:500; font-size:clamp(28px,3.8vw,40px); line-height:1.12; letter-spacing:-0.025em; }
+    p.lead { margin:0 0 22px; color:var(--ink-soft); max-width:72ch; font-size:15.5px; }
+    .csp-box { background:var(--good-bg); border:1px solid #b7dfc7; border-radius:6px; padding:13px 16px; font-size:13.5px; color:#14462c; margin-bottom:24px; }
+    .csp-box code { font-family:var(--mono); font-size:12.5px; }
+    .tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; border-bottom:1px solid var(--rule); padding-bottom:14px; }
+    .tab-btn { font:500 14px/1 var(--sans); padding:10px 18px; border-radius:6px; border:1px solid var(--rule-strong); background:transparent; color:var(--ink-soft); cursor:pointer; }
+    .tab-btn.active { background:var(--ink); color:#fcfbf8; border-color:var(--ink); }
+    .panel { background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:24px; margin-bottom:20px; }
+    .dropzone { border:1.5px dashed var(--rule-strong); border-radius:8px; padding:24px 20px; background:var(--paper); text-align:center; transition:border-color 140ms ease, background 140ms ease; }
+    .dropzone.over { border-color:var(--ink); background:var(--lime-wash); }
+    .dropzone input[type=file] { margin-top:10px; max-width:100%; }
+    .meta-bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; font-family:var(--mono); font-size:12px; }
+    .chip { background:var(--paper-alt); border:1px solid var(--rule); border-radius:4px; padding:3px 9px; color:var(--ink-soft); }
+    .warn-box { background:var(--warn-bg); border:1px solid #f5d08a; border-radius:6px; padding:12px 15px; font-size:13.5px; color:var(--warn); margin-top:14px; display:none; }
+    .cols { display:grid; grid-template-columns:repeat(auto-fill, minmax(275px, 1fr)); gap:12px; margin-top:14px; }
+    .col-item { border:1px solid var(--rule); border-radius:6px; padding:12px; font-size:13px; background:var(--paper); display:flex; flex-direction:column; gap:8px; }
+    .col-item.pii { border-color:#e5a5a6; background:var(--bad-bg); }
     .col-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
     .col-name { font-weight:600; word-break:break-all; }
-    .col-signals { font-size:11.5px; color:var(--bad); }
-    select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; font-size:12.5px; color:var(--ink); }
-    .pill { font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; white-space:nowrap; }
-    .pill-pii { background:#fee2e2; color:var(--bad); }
-    .pill-ok { background:#dcfce7; color:var(--good); }
-    .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
-    button { cursor:pointer; border:0; border-radius:7px; padding:10px 16px; font-weight:600; font-size:14px; }
-    .primary { background:var(--accent); color:#fff; }
-    .secondary { background:#f5f5f4; color:var(--ink); border:1px solid var(--line); }
-    .status { margin-top:14px; padding:12px 14px; border-radius:8px; font-size:13.5px; display:none; }
-    .status.ok { display:block; background:#f0fdf4; border:1px solid #bbf7d0; color:#14532d; }
-    .status.bad { display:block; background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d; }
-    .tabs { display:flex; gap:10px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:12px; }
-    .tab-btn { background:#f5f5f4; color:var(--ink); border:1px solid var(--line); padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; }
-    .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; overflow:auto; display:block; }
-    th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; white-space:nowrap; }
-    th { background:#f5f5f4; }
+    .col-signals { font-family:var(--mono); font-size:11.5px; }
+    select { padding:6px 8px; border:1px solid var(--rule-strong); border-radius:5px; background:#fff; font-size:12.5px; color:var(--ink); }
+    .pill { font-family:var(--mono); font-size:11px; font-weight:600; padding:2px 6px; border-radius:4px; }
+    .pill-pii { background:#f8d7da; color:var(--bad); }
+    .pill-ok { background:#d8f0e2; color:var(--good); }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .btn { font:500 14px/1 var(--sans); padding:11px 18px; border-radius:6px; border:1px solid var(--ink); background:var(--ink); color:#fcfbf8; cursor:pointer; }
+    .btn:hover { background:#302e2a; }
+    .btn-outline { background:transparent; color:var(--ink); border-color:var(--rule-strong); }
+    .btn-outline:hover { background:var(--paper-alt); border-color:var(--ink); }
+    .status { margin-top:14px; padding:12px 14px; border-radius:6px; font-size:13.5px; display:none; }
+    .status.ok { display:block; background:var(--good-bg); border:1px solid #b7dfc7; color:#14462c; }
+    .status.bad { display:block; background:var(--bad-bg); border:1px solid #e5a5a6; color:var(--bad); }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:14px; overflow:auto; display:block; }
+    th, td { border-bottom:1px solid var(--rule); padding:7px 10px; text-align:left; white-space:nowrap; }
+    th { font-family:var(--mono); font-size:11.5px; color:var(--muted); border-bottom:1.5px solid var(--ink); background:var(--paper); }
+    label.field { display:block; font-size:13.5px; font-weight:600; margin-bottom:8px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <a href="/">← Back to Tanramisu</a>
-    <div style="margin-top:12px;"><span class="badge">V2 · SheetJS (.xlsx/.xls/.ods) + OpenRedaction Lite (MIT) · Zero Network Egress</span></div>
-    <h1>Optional Offline Excel &amp; CSV Privacy Sanitizer</h1>
-    <p class="lead">Completely optional — use this if you want personal data to never leave your computer. Supports Excel workbooks (<code>.xlsx / .xls / .ods</code>), European semicolon CSVs, and Chinese/Japanese/Korean encodings (<code>UTF-8 / GB18030 / Shift-JIS / EUC-KR</code>) right inside your browser.</p>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">Tanramisu<span class="slash" aria-hidden="true"></span></a>
+      <div class="nav-right">
+        <a href="/">Home</a>
+        <a href="audit-demo.html">Sample Audit</a>
+        <a href="local_sanitizer.py" download>CLI (.py)</a>
+        <button id="langToggle" class="lang-btn" type="button">中文 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-rule" aria-hidden="true"></div>
+    <h1 data-en="Offline Excel &amp; CSV Privacy Sanitizer" data-zh="离线本机 Excel / CSV 隐私清洗与还原工具">Offline Excel &amp; CSV Privacy Sanitizer</h1>
+    <p class="lead" data-en="Optional zero-egress tool: strip buyer names, phones, addresses, emails, and IDs locally in your browser — or replace them with reversible codes (TOK-000001) and restore returned reports offline. Supports .xlsx, .xls, .ods, European semicolon CSV, and UTF-8 / GB18030 / Shift-JIS / EUC-KR." data-zh="完全可选的零外传工具：在您自己电脑浏览器里直接剔除姓名、手机、地址、邮箱和证件号——或替换为本机可逆代号（TOK-000001），拿回核账报告后再离线一键填回原姓名。支持 .xlsx/.xls/.ods、欧盟分号 CSV 及 UTF-8 / GB18030 / Shift-JIS / EUC-KR。">
+      Optional zero-egress tool: strip buyer names, phones, addresses, emails, and IDs locally in your browser — or replace them with reversible codes (TOK-000001) and restore returned reports offline. Supports .xlsx, .xls, .ods, European semicolon CSV, and UTF-8 / GB18030 / Shift-JIS / EUC-KR.
+    </p>
 
     <div class="csp-box">
-      <strong>Hard Zero-Egress Proof:</strong> This page enforces <code>Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'</code>. Your browser itself physically blocks all outbound <code>fetch</code>, <code>XHR</code>, WebSocket, and beacon requests — zero bytes can leave your device. Open-source components bundled locally: <strong>SheetJS CE</strong> (Apache-2.0) + <strong>OpenRedaction Lite</strong> (MIT).<br />
-      <strong>Prefer a CLI script?</strong> <a href="local_sanitizer.py" download>Download <code>local_sanitizer.py</code></a> (zero dependencies, zero network imports).
+      <strong data-en="Hard Zero-Egress Guarantee:" data-zh="浏览器物理断网保证：">Hard Zero-Egress Guarantee:</strong>
+      <span data-en="Enforces CSP default-src 'none'; script-src 'self' 'unsafe-inline'. Outbound fetch/XHR/WebSocket is physically blocked by your browser. Local engines: SheetJS CE (Apache-2.0) + OpenRedaction Lite (MIT)." data-zh="页面锁定 CSP default-src 'none'; script-src 'self' 'unsafe-inline'，浏览器物理拦截一切对外请求，零字节离开本机。内置开源引擎：SheetJS CE (Apache-2.0) + OpenRedaction Lite (MIT)。">Enforces <code>CSP: default-src 'none'; script-src 'self' 'unsafe-inline'</code>. Outbound fetch/XHR/WebSocket is physically blocked by your browser. Local engines: SheetJS CE (Apache-2.0) + OpenRedaction Lite (MIT).</span>
     </div>
 
     <div class="tabs">
-      <button id="tabSanitizeBtn" class="tab-btn active" type="button">1. Clean / Replace with Codes (Before Upload)</button>
-      <button id="tabRestoreBtn" class="tab-btn" type="button">2. Restore Returned Report Locally (Fill Real Names Back)</button>
+      <button id="tabSanitizeBtn" class="tab-btn active" type="button" data-en="1. Clean / Replace with Codes (Before Upload)" data-zh="1. 上传前：清理或替换为代号">1. Clean / Replace with Codes (Before Upload)</button>
+      <button id="tabRestoreBtn" class="tab-btn" type="button" data-en="2. Restore Returned Report Locally (Fill Real Names Back)" data-zh="2. 返回后：本机一键填回原姓名">2. Restore Returned Report Locally (Fill Real Names Back)</button>
     </div>
 
     <div id="panelSanitize">
-    <div class="card">
-      <label for="fileInput">1. Select your Orders or Settlements file (.xlsx, .xls, .ods, .csv, .tsv)</label>
-      <input id="fileInput" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv,text/csv" />
-      <div id="metaBar" class="meta-bar" style="display:none;"></div>
-      <div id="sheetPickerWrap" style="margin-top:12px;display:none;">
-        <label for="sheetSelect" style="margin-bottom:4px;">Workbook Sheet:</label>
-        <select id="sheetSelect"></select>
-      </div>
-      <div id="hiddenWarn" class="warn-box"></div>
-      <div style="margin-top:12px;font-size:13px;color:var(--muted);">
-        <label style="display:inline-flex;align-items:center;gap:8px;font-weight:400;margin:0;">
-          <input id="maskCells" type="checkbox" checked />
-          Also redact stray emails, IBANs (Mod-97), payment cards (Luhn), phones (CN/JP/KR/intl), SSN/NINO/CN-ID/CPF/PAN inside kept columns
-        </label>
-      </div>
-    </div>
+      <div class="panel">
+        <div id="dropzone" class="dropzone">
+          <div style="font-weight:600;margin-bottom:4px;" data-en="Drop your Orders or Settlements file here (.xlsx, .xls, .ods, .csv, .tsv)" data-zh="拖入订单表或结算流水文件（.xlsx / .xls / .ods / .csv / .tsv）">Drop your Orders or Settlements file here (.xlsx, .xls, .ods, .csv, .tsv)</div>
+          <div style="font-size:13px;color:var(--muted);" data-en="Or select from disk — processed 100% in local browser RAM." data-zh="或点击下方选择文件——全部在本地浏览器内存中完成，绝不上传。">Or select from disk — processed 100% in local browser RAM.</div>
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv,text/csv" />
+          <div style="margin-top:12px;">
+            <button id="loadSampleBtn" class="btn btn-outline" type="button" style="padding:7px 14px;font-size:13px;" data-en="Try with Sample Dirty Export (1-Click Demo)" data-zh="一键加载样例脏表体验（含姓名/手机/IBAN）">Try with Sample Dirty Export (1-Click Demo)</button>
+          </div>
+        </div>
 
-    <div id="colCard" class="card" style="display:none;">
-      <label>2. Choose Per-Column Action (Drop completely, Replace with Local Reversible Token <code>TOK-000001</code>, or Keep &amp; Scan Cells)</label>
-      <div id="colList" class="cols"></div>
-      <div class="btns">
-        <button id="exportBtn" class="primary" type="button">Sanitize &amp; Download Clean CSV</button>
-        <button id="keyBtn" class="secondary" type="button" style="display:none;">Download Local Reversible Key (.json — Keep Private!)</button>
-        <button id="scanBtn" class="secondary" type="button">Run Pre-Upload Privacy Gate Check</button>
+        <div id="metaBar" class="meta-bar" style="display:none;"></div>
+        <div id="sheetPickerWrap" style="margin-top:14px;display:none;">
+          <label class="field" for="sheetSelect" data-en="Workbook Sheet:" data-zh="选择 Excel 工作表：">Workbook Sheet:</label>
+          <select id="sheetSelect"></select>
+        </div>
+        <div id="hiddenWarn" class="warn-box"></div>
+
+        <div style="margin-top:14px;font-size:13.5px;color:var(--ink-soft);">
+          <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="maskCells" type="checkbox" checked />
+            <span data-en="Also redact stray emails, IBANs (Mod-97), payment cards (Luhn), CN/JP/KR/intl phones, SSN/NINO/CN-ID/CPF/PAN inside kept columns" data-zh="同时打码保留列（如备注）中混入的手机号、邮箱、银行卡、IBAN、身份证等">Also redact stray emails, IBANs (Mod-97), payment cards (Luhn), CN/JP/KR/intl phones, SSN/NINO/CN-ID/CPF/PAN inside kept columns</span>
+          </label>
+        </div>
       </div>
-      <div id="statusBox" class="status"></div>
-      <div id="previewWrap"></div>
-    </div>
+
+      <div id="colCard" class="panel" style="display:none;">
+        <label class="field" data-en="Choose Per-Column Action (Drop, Replace with Local Reversible Code TOK-000001, or Keep &amp; Scan)" data-zh="为每一列选择处理方式（彻底删除 / 替换为本机可逆代号 TOK-000001 / 保留并扫描单元格）">Choose Per-Column Action (Drop, Replace with Local Reversible Code TOK-000001, or Keep &amp; Scan)</label>
+        <div id="colList" class="cols"></div>
+        <div class="btns">
+          <button id="exportBtn" class="btn" type="button" data-en="Sanitize &amp; Download Clean CSV" data-zh="生成并下载脱敏 CSV">Sanitize &amp; Download Clean CSV</button>
+          <button id="keyBtn" class="btn btn-outline" type="button" style="display:none;" data-en="Download Local Private Key (.json — Keep Private!)" data-zh="下载本机对照私钥 (.json — 仅留本机勿上传)">Download Local Private Key (.json — Keep Private!)</button>
+          <button id="scanBtn" class="btn btn-outline" type="button" data-en="Run Pre-Upload Privacy Gate Check" data-zh="运行上传前隐私门禁预检">Run Pre-Upload Privacy Gate Check</button>
+        </div>
+        <div id="statusBox" class="status"></div>
+        <div id="previewWrap"></div>
+      </div>
     </div>
 
     <div id="panelRestore" style="display:none;">
-      <div class="card">
-        <h2 style="margin:0 0 8px;font-size:18px;">Restore Codes Back to Original Data (100% Offline)</h2>
-        <p style="margin:0 0 16px;font-size:14px;color:var(--muted);">
-          When you used <strong>Tokenize Locally (<code>TOK-000001</code>)</strong> before uploading, load the report/file we sent back (<code>.html</code>, <code>.csv</code>, <code>.json</code>, or <code>.txt</code>) plus the private key file you saved on your computer. Every code is filled back locally in your browser — nothing leaves your device.
+      <div class="panel">
+        <h2 style="font-family:var(--serif);margin:0 0 8px;font-size:22px;" data-en="Restore Codes Back to Original Data (100% Offline)" data-zh="把返回报告里的代号一键还原回真实姓名（100% 离线）">Restore Codes Back to Original Data (100% Offline)</h2>
+        <p style="margin:0 0 18px;font-size:14px;color:var(--ink-soft);" data-en="Select the report or CSV returned by Tanramisu (.html, .csv, .json, .txt) together with the private key JSON saved on your computer. Every TOK-000001 code is filled back locally in your browser." data-zh="选入我们返回的核账报告或数据文件（.html / .csv / .json / .txt）以及您留在电脑上的私钥 JSON，浏览器离线把所有 TOK-000001 代号瞬间填回原信息。">
+          Select the report or CSV returned by Tanramisu (.html, .csv, .json, .txt) together with the private key JSON saved on your computer. Every TOK-000001 code is filled back locally in your browser.
         </p>
-        <label for="restoreReportInput">1. Select the returned file from Tanramisu (.html / .csv / .json / .txt)</label>
+        <label class="field" for="restoreReportInput" data-en="1. Returned file from Tanramisu (.html / .csv / .json / .txt)" data-zh="1. 选择我们返回的报告或文件（.html / .csv / .json / .txt）">1. Returned file from Tanramisu (.html / .csv / .json / .txt)</label>
         <input id="restoreReportInput" type="file" accept=".html,.htm,.csv,.json,.txt" />
-        <label for="restoreKeyInput" style="margin-top:14px;">2. Select your private local key file (*_PRIVATE_KEY_DO_NOT_UPLOAD.json)</label>
+        <label class="field" for="restoreKeyInput" style="margin-top:16px;" data-en="2. Your local private key (*_PRIVATE_KEY_DO_NOT_UPLOAD.json)" data-zh="2. 选择您本机保存的对照私钥（*_PRIVATE_KEY_DO_NOT_UPLOAD.json）">2. Your local private key (*_PRIVATE_KEY_DO_NOT_UPLOAD.json)</label>
         <input id="restoreKeyInput" type="file" accept=".json,application/json" />
         <div class="btns">
-          <button id="restoreRunBtn" class="primary" type="button">Fill Original Values Back &amp; Download</button>
+          <button id="restoreRunBtn" class="btn" type="button" data-en="Fill Original Values Back &amp; Download" data-zh="本机填回原数据并下载">Fill Original Values Back &amp; Download</button>
         </div>
         <div id="restoreStatus" class="status"></div>
       </div>
     </div>
-  </div>
+  </main>
 
 <script src="sanitizer-v2.bundle.js"></script>
 <script>
@@ -120,6 +169,18 @@ let parsedDoc = null;
 let currentRows = [];
 let rawBaseName = 'sanitized';
 let lastVault = {};
+let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+
+function applyLang() {
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en');
+  });
+}
+document.getElementById('langToggle').addEventListener('click', () => {
+  lang = lang === 'en' ? 'zh' : 'en';
+  applyLang();
+});
+applyLang();
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -150,9 +211,7 @@ async function loadActiveSheet(sheetName) {
   if (!currentRows.length) return;
   const signals = S.getColumnSampleSignals(currentRows);
   let orHits = {};
-  try {
-    orHits = await S.deepScanSampleWithOpenRedaction(currentRows, 40);
-  } catch (_) {}
+  try { orHits = await S.deepScanSampleWithOpenRedaction(currentRows, 40); } catch (_) {}
 
   const list = document.getElementById('colList');
   list.innerHTML = '';
@@ -172,9 +231,9 @@ async function loadActiveSheet(sheetName) {
       </div>
       <div class="col-signals" style="color:${isPii ? 'var(--bad)' : 'var(--muted)'}">${esc(hint)}</div>
       <select data-col-idx="${i}">
-        <option value="drop" ${defaultAct === 'drop' ? 'selected' : ''}>Drop Column (Strip PII)</option>
-        <option value="token">Tokenize Locally (TOK-000001 + Private Key)</option>
-        <option value="keep" ${defaultAct === 'keep' ? 'selected' : ''}>Keep Column (Scan Cells)</option>
+        <option value="drop" ${defaultAct === 'drop' ? 'selected' : ''}>Drop Column / 彻底删除</option>
+        <option value="token">Tokenize / 替换为可逆代号 (TOK-000001)</option>
+        <option value="keep" ${defaultAct === 'keep' ? 'selected' : ''}>Keep &amp; Scan / 保留并扫描单元格</option>
       </select>`;
     list.appendChild(div);
   });
@@ -186,12 +245,9 @@ async function loadActiveSheet(sheetName) {
   renderPreview(res.cleanRows);
 }
 
-document.getElementById('fileInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  rawBaseName = file.name.replace(/\.(xlsx|xls|ods|csv|tsv)$/i, '');
-  const buf = await file.arrayBuffer();
-  parsedDoc = S.parseFileBuffer(buf, file.name);
+async function handleArrayBuffer(buf, filename) {
+  rawBaseName = filename.replace(/\.(xlsx|xls|ods|csv|tsv)$/i, '');
+  parsedDoc = S.parseFileBuffer(buf, filename);
 
   const meta = document.getElementById('metaBar');
   meta.style.display = 'flex';
@@ -206,7 +262,7 @@ document.getElementById('fileInput').addEventListener('change', async (e) => {
   const warn = document.getElementById('hiddenWarn');
   if (parsedDoc.hiddenSheets && parsedDoc.hiddenSheets.length) {
     warn.style.display = 'block';
-    warn.innerHTML = `<strong>Hidden Excel Sheet Warning:</strong> This workbook contains hidden sheet(s): <code>${esc(parsedDoc.hiddenSheets.join(', '))}</code>. Only your selected visible sheet will be exported to clean CSV — hidden sheets are automatically left behind.`;
+    warn.innerHTML = `<strong>Hidden Sheet Warning:</strong> Contains hidden sheet(s): <code>${esc(parsedDoc.hiddenSheets.join(', '))}</code>. Only the visible sheet you export is written to clean CSV.`;
   } else {
     warn.style.display = 'none';
   }
@@ -219,14 +275,35 @@ document.getElementById('fileInput').addEventListener('change', async (e) => {
   } else {
     pickerWrap.style.display = 'none';
   }
-
   await loadActiveSheet(parsedDoc.activeSheet);
+}
+
+document.getElementById('fileInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (file) await handleArrayBuffer(await file.arrayBuffer(), file.name);
 });
 
-document.getElementById('sheetSelect').addEventListener('change', async (e) => {
-  await loadActiveSheet(e.target.value);
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+dz.addEventListener('drop', async (e) => {
+  e.preventDefault(); dz.classList.remove('over');
+  const file = e.dataTransfer.files[0];
+  if (file) await handleArrayBuffer(await file.arrayBuffer(), file.name);
 });
 
+document.getElementById('loadSampleBtn').addEventListener('click', async () => {
+  const sampleCsv = [
+    'order_id,sku,product_name,paid_amount,buyer_name,phone,email,notes',
+    'ORD-20261201-01,JADE-PA-01,和田玉籽料山水牌,5600.00,张三,13800138000,zhangsan@example.com,正常订单',
+    'ORD-20261201-02,JADE-BR-02,碧玉苹果绿手串,1980.00,Alice Mueller,+49-170-1234567,alice@gmail.com,Refund to IBAN GB29NWBK60161331926819',
+    'ORD-20261201-03,JADE-RG-03,冰种翡翠平安扣,3200.00,张三,13800138000,zhangsan@example.com,联系13912345678改地址'
+  ].join('\r\n');
+  const buf = new TextEncoder().encode(sampleCsv).buffer;
+  await handleArrayBuffer(buf, 'sample_dirty_orders.csv');
+});
+
+document.getElementById('sheetSelect').addEventListener('change', async (e) => { await loadActiveSheet(e.target.value); });
 document.getElementById('colList').addEventListener('change', () => {
   const res = S.sanitizeRows(currentRows, getSelectedActions(), { maskCells: document.getElementById('maskCells').checked });
   lastVault = res.vault;
@@ -251,7 +328,7 @@ document.getElementById('scanBtn').addEventListener('click', () => {
   renderPreview(res.cleanRows);
   if (findings.length === 0) {
     box.className = 'status ok';
-    box.textContent = `PASS — 0 PII findings remaining (${res.droppedCols} dropped, ${res.tokenizedCols} tokenized, ${res.redactedCells} cell redactions). Ready for Option B PII Gate.`;
+    box.textContent = `PASS — 0 PII findings remaining (${res.droppedCols} dropped, ${res.tokenizedCols} tokenized, ${res.redactedCells} cell redactions).`;
   } else {
     box.className = 'status bad';
     box.textContent = 'BLOCKED — ' + findings.join(' | ');
@@ -278,11 +355,9 @@ document.getElementById('exportBtn').addEventListener('click', () => {
 
 document.getElementById('keyBtn').addEventListener('click', () => {
   if (!Object.keys(lastVault).length) return;
-  const keyName = rawBaseName + '_PRIVATE_KEY_DO_NOT_UPLOAD.json';
-  downloadBlob(JSON.stringify(lastVault, null, 2), 'application/json;charset=utf-8', keyName);
+  downloadBlob(JSON.stringify(lastVault, null, 2), 'application/json;charset=utf-8', rawBaseName + '_PRIVATE_KEY_DO_NOT_UPLOAD.json');
 });
 
-// Tab switching
 const tabSan = document.getElementById('tabSanitizeBtn');
 const tabRes = document.getElementById('tabRestoreBtn');
 const panSan = document.getElementById('panelSanitize');
@@ -296,7 +371,6 @@ tabRes.addEventListener('click', () => {
   panRes.style.display = 'block'; panSan.style.display = 'none';
 });
 
-// Local Restore
 document.getElementById('restoreRunBtn').addEventListener('click', async () => {
   const repFile = document.getElementById('restoreReportInput').files[0];
   const keyFile = document.getElementById('restoreKeyInput').files[0];
@@ -318,7 +392,7 @@ document.getElementById('restoreRunBtn').addEventListener('click', async () => {
       : 'text/plain;charset=utf-8';
     downloadBlob(restored, mime, outName);
     box.className = 'status ok';
-    box.textContent = `Restored ${replacements} code(s) locally and downloaded ${outName}. Zero data sent over the network.`;
+    box.textContent = `Restored ${replacements} code(s) locally and downloaded ${outName}. Zero bytes sent over the network.`;
   } catch (err) {
     box.className = 'status bad';
     box.textContent = 'Restore failed: ' + (err && err.message ? err.message : String(err));

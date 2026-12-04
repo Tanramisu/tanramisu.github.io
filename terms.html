@@ -4,40 +4,42 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms of Service — Tanramisu</title>
-  <style>
-    body { margin:0; background:#fafaf9; color:#171717; font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
-    .wrap { max-width:740px; margin:0 auto; padding:48px 24px 72px; }
-    a { color:#0f766e; text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    h1 { font-size:28px; margin:16px 0 8px; letter-spacing:-0.02em; }
-    h2 { font-size:18px; margin:28px 0 8px; }
-    p, li { color:#404040; }
-    .meta { font-size:13px; color:#737373; margin-bottom:28px; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <a href="/">← Back to Tanramisu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <div class="brand-group">
+        <a class="brand" href="/">Tanramisu<span class="slash" aria-hidden="true"></span></a>
+        <span class="brand-sub">Software &amp; Data Studio</span>
+      </div>
+      <nav class="nav-links"><a href="/">Home</a><a href="sanitizer.html">Offline Sanitizer</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav>
+    </div>
+  </header>
+  <main class="read-wrap">
+    <a class="link-arrow" href="/">← Back to Tanramisu</a>
     <h1>Terms of Service</h1>
-    <div class="meta">Effective Date: December 4, 2026 · Contact: <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a></div>
+    <div class="read-meta">Effective Date: December 4, 2026 · Contact: onemonetone@gmail.com</div>
 
     <h2>1. Scope of Services</h2>
-    <p>Tanramisu provides digital software tools, read-only CSV reconciliation reports, and structured public-data digests ("Services"). All analytical outputs are generated programmatically from files you supply or publicly licensed datasets (such as UK Find a Tender OGL v3.0 and SEC EDGAR public JSON endpoints).</p>
+    <p>Tanramisu provides digital software tools, read-only order/settlement reconciliation reports, an offline browser-local privacy sanitizer, and structured public-data digests ("Services"). Analytical outputs are generated deterministically from files you supply or publicly licensed datasets (such as UK Find a Tender OGL v3.0 and SEC EDGAR public JSON endpoints).</p>
 
     <h2>2. No Financial Custody or Professional Advice</h2>
-    <p>Services are informational operational software tools. Tanramisu does not take custody of funds, does not log into your marketplace accounts, and does not provide certified accounting, tax filing, legal, or investment advice. You are responsible for reviewing flagged discrepancies against your original platform statements before taking action.</p>
+    <p>Services are informational operational software tools. Tanramisu does not take custody of funds, does not log into your marketplace accounts, and does not provide certified accounting, tax filing, legal, or investment advice. You are responsible for reviewing flagged discrepancies against your original platform statements before acting on them.</p>
 
     <h2>3. Orders, Payments &amp; Taxes</h2>
-    <p>Checkout, invoicing, and applicable sales tax or VAT collection are handled by Creem as our Merchant of Record. Subscriptions renew automatically on a monthly cycle until cancelled via your customer portal or by emailing <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a>.</p>
+    <p>Checkout, invoicing, and applicable sales tax or VAT collection are handled by our Merchant of Record partner (Dodo Payments / Creem). Monthly subscriptions renew automatically until cancelled via your customer portal or by emailing <a href="mailto:onemonetone@gmail.com" style="text-decoration:underline;">onemonetone@gmail.com</a>.</p>
 
-    <h2>4. Acceptable Use</h2>
-    <p>You agree to upload only data you are legally authorized to analyze and to strip unnecessary personally identifiable information (such as buyer names, phone numbers, or street addresses) prior to submitting CSV files for reconciliation.</p>
+    <h2>4. Acceptable Use &amp; Data Authorization</h2>
+    <p>You agree to upload only data you are legally authorized to analyze. You may choose either direct ephemeral processing (Option A) or optional local pre-cleaning via our offline sanitizer (Option B) as described in our <a href="privacy.html" style="text-decoration:underline;">Privacy Policy</a>.</p>
 
     <h2>5. Limitation of Liability</h2>
     <p>To the maximum extent permitted by law, Tanramisu's aggregate liability for any claim relating to a Service is limited to the total amount you paid for that Service in the preceding 30 days.</p>
 
     <h2>6. Contact</h2>
-    <p>Questions about these Terms may be sent to <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a>.</p>
-  </div>
+    <p>Questions about these Terms may be sent to <a href="mailto:onemonetone@gmail.com" style="text-decoration:underline;">onemonetone@gmail.com</a>.</p>
+  </main>
 </body>
 </html>

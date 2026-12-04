@@ -4,41 +4,43 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — Tanramisu</title>
-  <style>
-    body { margin:0; background:#fafaf9; color:#171717; font:15px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
-    .wrap { max-width:740px; margin:0 auto; padding:48px 24px 72px; }
-    a { color:#0f766e; text-decoration:none; }
-    a:hover { text-decoration:underline; }
-    h1 { font-size:28px; margin:16px 0 8px; letter-spacing:-0.02em; }
-    h2 { font-size:18px; margin:28px 0 8px; }
-    p, li { color:#404040; }
-    .meta { font-size:13px; color:#737373; margin-bottom:28px; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <a href="/">← Back to Tanramisu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <div class="brand-group">
+        <a class="brand" href="/">Tanramisu<span class="slash" aria-hidden="true"></span></a>
+        <span class="brand-sub">Software &amp; Data Studio</span>
+      </div>
+      <nav class="nav-links"><a href="/">Home</a><a href="sanitizer.html">Offline Sanitizer</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a></nav>
+    </div>
+  </header>
+  <main class="read-wrap">
+    <a class="link-arrow" href="/">← Back to Tanramisu</a>
     <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 4, 2026 · Contact: <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a></div>
+    <div class="read-meta">Effective Date: December 4, 2026 · Contact: onemonetone@gmail.com</div>
 
     <h2>1. Information We Collect</h2>
-    <ul>
-      <li><strong>Order &amp; Contact Information:</strong> Your name, email address, and order metadata received from our Merchant of Record (Creem) to fulfill your purchase and provide customer support.</li>
-      <li><strong>Uploaded Reconciliation Files:</strong> Anonymized order and settlement CSV files voluntarily provided by you solely to generate your reconciliation audit report.</li>
+    <ul class="clean-list">
+      <li><strong>Order &amp; Contact Information:</strong> Your name, email address, and order metadata received from our Merchant of Record payment processor (Dodo Payments / Creem) to fulfill your purchase and provide support.</li>
+      <li><strong>Uploaded Reconciliation Files:</strong> Order and settlement files (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>) voluntarily provided by you solely to generate your reconciliation audit report.</li>
     </ul>
 
-    <h2>2. Data Lifecycle Disclosure (Mode 1 vs. Mode 2)</h2>
-    <p>We operate two transparent, technically enforced data-handling modes for Billing Reconciliation Audits:</p>
-    <ul>
-      <li><strong>Mode 1 — Managed Ephemeral (Full Exports):</strong> Uploaded CSVs are hashed (SHA-256), processed strictly in an isolated temporary directory by deterministic DuckDB SQL (never stored in a database, never transmitted to external AI/LLM APIs), and immediately overwritten with zero bytes (<code>fsync</code> + <code>unlink</code>) before the audit report is returned. A verifiable <em>Data Lifecycle Destruction Receipt</em> recording the file hash, zeroed byte count, and UTC shred timestamp is attached to every report. Any emailed attachments are purged within 7 days of delivery or immediately upon request.</li>
-      <li><strong>Mode 2 — Zero-Egress Local Sanitization (Strict PII Gate):</strong> Customers strip all buyer names, phone numbers, addresses, emails, and ID numbers on their own machine using our <a href="sanitizer.html">offline local CSV sanitizer</a> (protected by <code>Content-Security-Policy: default-src 'none'</code>). Our intake server runs an in-memory PII Gate before writing to disk and rejects (HTTP 422) any file containing detectable PII headers or cell values.</li>
+    <h2>2. Optional Dual-Mode Data Lifecycle</h2>
+    <p>Local pre-cleaning is optional, never mandatory. Customers choose between two technically enforced handling modes:</p>
+    <ul class="clean-list">
+      <li><strong>Option A — Direct Upload (Managed Ephemeral, Default):</strong> Uploaded files are hashed (SHA-256), processed strictly in an isolated temporary directory by deterministic DuckDB SQL (never written to a persistent database, never sent to external AI/LLM APIs), and immediately overwritten with zero bytes (<code>fsync</code> + <code>unlink</code>) before the audit report is returned. A verifiable <em>Data Lifecycle Destruction Receipt</em> recording file hash, zeroed byte count, and UTC timestamp is embedded in every report. Emailed attachments are purged within 7 days of delivery or immediately upon request.</li>
+      <li><strong>Option B — Zero-Egress Local Sanitization (Optional):</strong> Customers strip or replace buyer names, phone numbers, addresses, emails, and ID numbers on their own computer using our <a href="sanitizer.html" style="text-decoration:underline;">Offline Excel &amp; CSV Privacy Sanitizer</a> (protected by <code>Content-Security-Policy: default-src 'none'</code>). Reversible token keys (<code>TOK-000001</code>) stay strictly on your device. When Option B is selected, our intake server runs an in-memory PII Gate before disk write and rejects (HTTP 422) any file containing detectable PII.</li>
     </ul>
 
     <h2>3. No Model Training &amp; Payment Isolation</h2>
-    <p>We never sell, rent, or use customer CSV files to train AI models. Payment card numbers and billing instruments are processed solely by Creem as Merchant of Record and never touch Tanramisu servers.</p>
+    <p>We never sell, rent, or use customer files to train AI models. Payment card details are processed exclusively by our Merchant of Record partner and never touch Tanramisu servers.</p>
 
     <h2>4. Your Rights</h2>
-    <p>You may request access to, correction of, or deletion of your data at any time by emailing <a href="mailto:onemonetone@gmail.com">onemonetone@gmail.com</a>.</p>
-  </div>
+    <p>You may request access to, correction of, or deletion of your data at any time by emailing <a href="mailto:onemonetone@gmail.com" style="text-decoration:underline;">onemonetone@gmail.com</a>.</p>
+  </main>
 </body>
 </html>
