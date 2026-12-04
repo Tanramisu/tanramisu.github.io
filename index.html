@@ -316,8 +316,8 @@
               <h3>PII Never Leaves Your Computer</h3>
               <p>Optional mode for GDPR / PIPL / APPI or internal compliance teams. Strip buyer names, phones, addresses, emails, and IDs locally before uploading — backed by an opt-in server-side PII Gate that rejects any uncleaned file before disk write.</p>
               <ul class="spec">
-                <li>Offline browser sanitizer locked with <code>CSP: default-src 'none'</code> + auditable zero-network CLI script (<a href="local_sanitizer.py" download><code>local_sanitizer.py</code></a>)</li>
-                <li>Handles regional formats: comma/semicolon/tab delimiters (US/UK/EU) and UTF-8 / GB18030 / Shift-JIS / EUC-KR encodings</li>
+                <li>Offline V2 sanitizer (<strong>SheetJS CE</strong> + <strong>OpenRedaction Lite</strong>, locked with <code>CSP: default-src 'none'</code>) + zero-network CLI (<a href="local_sanitizer.py" download><code>local_sanitizer.py</code></a>)</li>
+                <li>Native <code>.xlsx / .xls / .ods / .csv / .tsv</code> with hidden-sheet alerts, EU semicolon CSV, UTF-8 / GB18030 / Shift-JIS / EUC-KR, and optional local reversible token keys</li>
                 <li>Opt-in <strong>HTTP 422 PII Gate</strong> verifies zero remaining PII in memory before any disk write</li>
               </ul>
             </div>

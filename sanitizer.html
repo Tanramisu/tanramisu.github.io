@@ -3,25 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;" />
-  <title>Offline Local CSV Privacy Sanitizer — Tanramisu</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;" />
+  <title>Offline Local Excel &amp; CSV Privacy Sanitizer V2 — Tanramisu</title>
   <style>
     :root { --bg:#fafaf9; --card:#ffffff; --ink:#171717; --muted:#525252; --line:#e5e5e5; --accent:#0f766e; --good:#15803d; --warn:#b45309; --bad:#b91c1c; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; }
-    .wrap { max-width:920px; margin:0 auto; padding:32px 24px 64px; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 24px 64px; }
     a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
     .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--good); background:#f0fdf4; border:1px solid #bbf7d0; padding:3px 10px; border-radius:999px; }
     h1 { margin:12px 0 8px; font-size:28px; letter-spacing:-0.02em; }
-    p.lead { color:var(--muted); margin:0 0 24px; }
+    p.lead { color:var(--muted); margin:0 0 22px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px; margin-bottom:20px; }
-    .csp-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px 16px; font-size:13.5px; color:#14532d; margin-bottom:20px; }
+    .csp-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:14px 16px; font-size:13.5px; color:#14532d; margin-bottom:20px; }
+    .warn-box { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 16px; font-size:13.5px; color:#92400e; margin-top:14px; display:none; }
     label { display:block; font-size:13.5px; font-weight:600; margin-bottom:8px; }
     input[type=file] { width:100%; padding:14px; border:1px dashed #a3a3a3; border-radius:8px; background:#fafaf9; }
-    .cols { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:10px; margin-top:12px; }
-    .col-item { border:1px solid var(--line); border-radius:7px; padding:10px 12px; font-size:13.5px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .meta-bar { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; font-size:12.5px; }
+    .chip { background:#f5f5f4; border:1px solid var(--line); border-radius:6px; padding:3px 9px; color:#404040; }
+    .cols { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; margin-top:12px; }
+    .col-item { border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:13px; display:flex; flex-direction:column; gap:8px; }
     .col-item.pii { border-color:#fca5a5; background:#fef2f2; }
-    .pill { font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; }
+    .col-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .col-name { font-weight:600; word-break:break-all; }
+    .col-signals { font-size:11.5px; color:var(--bad); }
+    select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; font-size:12.5px; color:var(--ink); }
+    .pill { font-size:11px; font-weight:700; padding:2px 6px; border-radius:4px; white-space:nowrap; }
     .pill-pii { background:#fee2e2; color:var(--bad); }
     .pill-ok { background:#dcfce7; color:var(--good); }
     .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
@@ -39,31 +47,38 @@
 <body>
   <div class="wrap">
     <a href="/">← Back to Tanramisu</a>
-    <div style="margin-top:12px;"><span class="badge">100% Local Browser Execution · Zero Network Egress</span></div>
-    <h1>Offline CSV Privacy Sanitizer (Mode 2)</h1>
-    <p class="lead">Strip buyer names, phone numbers, addresses, emails, and ID numbers on your own computer before sending CSVs for reconciliation. You can save this page (Ctrl+S) and run it completely offline.</p>
+    <div style="margin-top:12px;"><span class="badge">V2 · SheetJS (.xlsx/.xls/.ods) + OpenRedaction Lite (MIT) · Zero Network Egress</span></div>
+    <h1>Optional Offline Excel &amp; CSV Privacy Sanitizer</h1>
+    <p class="lead">Completely optional — use this if you want personal data to never leave your computer. Supports Excel workbooks (<code>.xlsx / .xls / .ods</code>), European semicolon CSVs, and Chinese/Japanese/Korean encodings (<code>UTF-8 / GB18030 / Shift-JIS / EUC-KR</code>) right inside your browser.</p>
 
     <div class="csp-box">
-      <strong>Hard Technical Guarantee:</strong> This page enforces <code>Content-Security-Policy: default-src 'none'</code> in your browser. Even if online, the browser itself physically blocks any outbound HTTP, fetch, or XHR request. Zero bytes can leave your machine.<br />
-      <strong>Prefer a downloadable CLI program?</strong> <a href="local_sanitizer.py" download>Download <code>local_sanitizer.py</code></a> (zero dependencies, zero network imports — inspectable Python script for Windows/macOS/Linux: <code>python local_sanitizer.py orders.csv</code>).
+      <strong>Hard Zero-Egress Proof:</strong> This page enforces <code>Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline'</code>. Your browser itself physically blocks all outbound <code>fetch</code>, <code>XHR</code>, WebSocket, and beacon requests — zero bytes can leave your device. Open-source components bundled locally: <strong>SheetJS CE</strong> (Apache-2.0) + <strong>OpenRedaction Lite</strong> (MIT).<br />
+      <strong>Prefer a CLI script?</strong> <a href="local_sanitizer.py" download>Download <code>local_sanitizer.py</code></a> (zero dependencies, zero network imports).
     </div>
 
     <div class="card">
-      <label for="fileInput">1. Select your raw Orders or Settlements CSV/TSV (Auto-detects UTF-8 / GB18030 / Shift-JIS / EUC-KR &amp; comma / semicolon / tab)</label>
-      <input id="fileInput" type="file" accept=".csv,text/csv" />
+      <label for="fileInput">1. Select your Orders or Settlements file (.xlsx, .xls, .ods, .csv, .tsv)</label>
+      <input id="fileInput" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv,text/csv" />
+      <div id="metaBar" class="meta-bar" style="display:none;"></div>
+      <div id="sheetPickerWrap" style="margin-top:12px;display:none;">
+        <label for="sheetSelect" style="margin-bottom:4px;">Workbook Sheet:</label>
+        <select id="sheetSelect"></select>
+      </div>
+      <div id="hiddenWarn" class="warn-box"></div>
       <div style="margin-top:12px;font-size:13px;color:var(--muted);">
         <label style="display:inline-flex;align-items:center;gap:8px;font-weight:400;margin:0;">
           <input id="maskCells" type="checkbox" checked />
-          Also redact any stray phone numbers, emails, ID numbers, or bank card numbers inside kept columns (replaced with <code>[REDACTED]</code>)
+          Also redact stray emails, IBANs (Mod-97), payment cards (Luhn), phones (CN/JP/KR/intl), SSN/NINO/CN-ID/CPF/PAN inside kept columns
         </label>
       </div>
     </div>
 
     <div id="colCard" class="card" style="display:none;">
-      <label>2. Review Columns (Checked = Dropped Locally, Never Exported)</label>
+      <label>2. Choose Per-Column Action (Drop completely, Replace with Local Reversible Token <code>TOK-000001</code>, or Keep &amp; Scan Cells)</label>
       <div id="colList" class="cols"></div>
       <div class="btns">
         <button id="exportBtn" class="primary" type="button">Sanitize &amp; Download Clean CSV</button>
+        <button id="keyBtn" class="secondary" type="button" style="display:none;">Download Local Reversible Key (.json — Keep Private!)</button>
         <button id="scanBtn" class="secondary" type="button">Run Pre-Upload Privacy Gate Check</button>
       </div>
       <div id="statusBox" class="status"></div>
@@ -71,150 +86,145 @@
     </div>
   </div>
 
+<script src="sanitizer-v2.bundle.js"></script>
 <script>
-const PII_HEADER_RX = [
-  /(姓名|买家|收件人|收货人|联系|手机|电话|地址|身份证|证件|邮箱|微信|qq|旺旺|昵称|银行卡|氏名|名前|フリガナ|住所|電話番号|メール|マイナンバー|성명|이름|연락처|전화|주소|주민등록|이메일)/i,
-  /\b(name|buyer|customer_name|recipient|phone|mobile|tel|telephone|address|street|postcode|postal|zip|email|e-mail|ssn|nino|id_card|passport|iban|bank_account|tax_id|cpf|cnpj|aadhaar|pan|vorname|nachname|telefon|adresse|nom|prenom|correo|direccion|telefono)\b/i
-];
-const CELL_RX = [
-  ['cn_mobile', /(?<!\d)1[3-9]\d{9}(?!\d)/g],
-  ['email', /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g],
-  ['cn_id_card', /(?<!\d)[1-9]\d{5}(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\d{3}[\dXx](?!\d)/g],
-  ['us_ssn', /(?<!\d)\d{3}-\d{2}-\d{4}(?!\d)/g],
-  ['kr_rrn', /(?<!\d)\d{6}-[1-8]\d{6}(?!\d)/g],
-  ['br_cpf', /(?<!\d)\d{3}\.\d{3}\.\d{3}-\d{2}(?!\d)/g],
-  ['iban', /\b[A-Z]{2}\d{2}[A-Z0-9]{11,28}\b/g],
-  ['bank_card', /(?<!\d)(?:62\d{14,17}|4\d{15}|5[1-5]\d{14})(?!\d)/g]
-];
+const S = window.TanramisuSanitizer;
+let parsedDoc = null;
+let currentRows = [];
+let rawBaseName = 'sanitized';
+let lastVault = {};
 
-let parsedRows = [];
-let detectedDelimiter = ',';
-let rawFileName = 'sanitized.csv';
-
-function detectDelimiter(text) {
-  const firstLine = (text.split(/\r?\n/, 1)[0] || '');
-  const counts = [',', ';', '\t'].map(d => [d, (firstLine.match(new RegExp(d === '\t' ? '\\t' : '\\' + d, 'g')) || []).length]);
-  counts.sort((a, b) => b[1] - a[1]);
-  return counts[0][1] > 0 ? counts[0][0] : ',';
+function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function parseCSV(text, delim) {
-  const rows = [];
-  let row = [], cur = '', inQ = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i], next = text[i + 1];
-    if (inQ) {
-      if (ch === '"' && next === '"') { cur += '"'; i++; }
-      else if (ch === '"') { inQ = false; }
-      else { cur += ch; }
-    } else {
-      if (ch === '"') { inQ = true; }
-      else if (ch === delim) { row.push(cur); cur = ''; }
-      else if (ch === '\r' && next === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; i++; }
-      else if (ch === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
-      else { cur += ch; }
-    }
-  }
-  if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
-  return rows.filter(r => r.some(c => c.trim() !== ''));
-}
-
-function isPiiHeader(h) {
-  return PII_HEADER_RX.some(rx => rx.test(h));
-}
-
-function escapeCsvCell(v) {
-  const s = String(v ?? '');
-  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
-
-function buildSanitized() {
-  const dropSet = new Set();
-  document.querySelectorAll('input[data-col-idx]').forEach(cb => {
-    if (cb.checked) dropSet.add(Number(cb.dataset.colIdx));
+function getSelectedActions() {
+  const actions = [];
+  document.querySelectorAll('select[data-col-idx]').forEach(sel => {
+    actions[Number(sel.dataset.colIdx)] = sel.value;
   });
-  const maskCells = document.getElementById('maskCells').checked;
-  const keepIdx = parsedRows[0].map((_, i) => i).filter(i => !dropSet.has(i));
-  let redactedCount = 0;
-  const cleanRows = parsedRows.map((row, rIdx) => keepIdx.map(ci => {
-    let val = row[ci] ?? '';
-    if (rIdx > 0 && maskCells) {
-      for (const [, rx] of CELL_RX) {
-        val = val.replace(rx, () => { redactedCount++; return '[REDACTED]'; });
-      }
-    }
-    return val;
-  }));
-  return { cleanRows, droppedCols: dropSet.size, redactedCount };
-}
-
-function verifyClean(cleanRows) {
-  const findings = [];
-  if (!cleanRows.length) return findings;
-  cleanRows[0].forEach(h => { if (isPiiHeader(h)) findings.push(`Sensitive header still kept: "${h}"`); });
-  for (let r = 1; r < cleanRows.length && findings.length < 10; r++) {
-    for (let c = 0; c < cleanRows[r].length; c++) {
-      const val = cleanRows[r][c] || '';
-      for (const [label, rx] of CELL_RX) {
-        rx.lastIndex = 0;
-        if (rx.test(val)) findings.push(`Row ${r + 1}, col "${cleanRows[0][c]}" matches ${label}`);
-      }
-    }
-  }
-  return findings;
+  return actions;
 }
 
 function renderPreview(cleanRows) {
   const wrap = document.getElementById('previewWrap');
   const head = cleanRows[0] || [];
   const sample = cleanRows.slice(1, 6);
-  let html = '<table><thead><tr>' + head.map(h => `<th>${h.replace(/</g,'&lt;')}</th>`).join('') + '</tr></thead><tbody>';
+  let html = '<table><thead><tr>' + head.map(h => `<th>${esc(h)}</th>`).join('') + '</tr></thead><tbody>';
   for (const r of sample) {
-    html += '<tr>' + r.map(c => `<td>${String(c).replace(/</g,'&lt;').slice(0,48)}</td>`).join('') + '</tr>';
+    html += '<tr>' + r.map(c => `<td>${esc(String(c).slice(0, 48))}</td>`).join('') + '</tr>';
   }
   html += '</tbody></table>';
   wrap.innerHTML = html;
 }
 
+async function loadActiveSheet(sheetName) {
+  currentRows = (parsedDoc && parsedDoc.sheets[sheetName]) || [];
+  if (!currentRows.length) return;
+  const signals = S.getColumnSampleSignals(currentRows);
+  let orHits = {};
+  try {
+    orHits = await S.deepScanSampleWithOpenRedaction(currentRows, 40);
+  } catch (_) {}
+
+  const list = document.getElementById('colList');
+  list.innerHTML = '';
+  signals.forEach((sig, i) => {
+    const extra = orHits[i] || [];
+    const mergedTypes = Array.from(new Set([...sig.cellPiiTypes, ...extra]));
+    const isPii = sig.headerPii || mergedTypes.length > 0;
+    const defaultAct = isPii ? 'drop' : 'keep';
+
+    const div = document.createElement('div');
+    div.className = 'col-item' + (isPii ? ' pii' : '');
+    const hint = mergedTypes.length ? `Detected: ${mergedTypes.slice(0, 4).join(', ')}` : (sig.headerPii ? 'Sensitive header' : 'Business field');
+    div.innerHTML = `
+      <div class="col-top">
+        <span class="col-name">${esc(sig.header || '(empty)')}</span>
+        <span class="pill ${isPii ? 'pill-pii' : 'pill-ok'}">${isPii ? 'PII' : 'SAFE'}</span>
+      </div>
+      <div class="col-signals" style="color:${isPii ? 'var(--bad)' : 'var(--muted)'}">${esc(hint)}</div>
+      <select data-col-idx="${i}">
+        <option value="drop" ${defaultAct === 'drop' ? 'selected' : ''}>Drop Column (Strip PII)</option>
+        <option value="token">Tokenize Locally (TOK-000001 + Private Key)</option>
+        <option value="keep" ${defaultAct === 'keep' ? 'selected' : ''}>Keep Column (Scan Cells)</option>
+      </select>`;
+    list.appendChild(div);
+  });
+
+  document.getElementById('colCard').style.display = 'block';
+  const res = S.sanitizeRows(currentRows, getSelectedActions(), { maskCells: document.getElementById('maskCells').checked });
+  lastVault = res.vault;
+  document.getElementById('keyBtn').style.display = Object.keys(lastVault).length ? 'inline-block' : 'none';
+  renderPreview(res.cleanRows);
+}
+
 document.getElementById('fileInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  rawFileName = file.name.replace(/\.(csv|tsv)$/i, '') + '_sanitized.csv';
+  rawBaseName = file.name.replace(/\.(xlsx|xls|ods|csv|tsv)$/i, '');
   const buf = await file.arrayBuffer();
-  let text = '';
-  for (const enc of ['utf-8', 'gb18030', 'shift_jis', 'euc-kr']) {
-    try {
-      text = new TextDecoder(enc, { fatal: true }).decode(buf);
-      break;
-    } catch (_) {}
+  parsedDoc = S.parseFileBuffer(buf, file.name);
+
+  const meta = document.getElementById('metaBar');
+  meta.style.display = 'flex';
+  const delimLabel = parsedDoc.delimiter === ';' ? 'semicolon (;)' : (parsedDoc.delimiter === '\t' ? 'tab' : 'comma (,)');
+  meta.innerHTML = `
+    <span class="chip">Format: <strong>${esc(parsedDoc.format)}</strong></span>
+    <span class="chip">Encoding: <strong>${esc(parsedDoc.encoding)}</strong></span>
+    <span class="chip">Delimiter: <strong>${esc(delimLabel)}</strong></span>
+    <span class="chip">Sheets: <strong>${parsedDoc.sheetNames.length}</strong></span>
+    <span class="chip">Engine: <strong>${esc(S.engineVersion)}</strong></span>`;
+
+  const warn = document.getElementById('hiddenWarn');
+  if (parsedDoc.hiddenSheets && parsedDoc.hiddenSheets.length) {
+    warn.style.display = 'block';
+    warn.innerHTML = `<strong>Hidden Excel Sheet Warning:</strong> This workbook contains hidden sheet(s): <code>${esc(parsedDoc.hiddenSheets.join(', '))}</code>. Only your selected visible sheet will be exported to clean CSV — hidden sheets are automatically left behind.`;
+  } else {
+    warn.style.display = 'none';
   }
-  if (!text) text = new TextDecoder('utf-8').decode(buf);
-  text = text.replace(/^\uFEFF/, '');
-  detectedDelimiter = detectDelimiter(text);
-  parsedRows = parseCSV(text, detectedDelimiter);
-  if (!parsedRows.length) return;
-  const list = document.getElementById('colList');
-  list.innerHTML = '';
-  parsedRows[0].forEach((h, i) => {
-    const pii = isPiiHeader(h);
-    const div = document.createElement('div');
-    div.className = 'col-item' + (pii ? ' pii' : '');
-    div.innerHTML = `<label style="display:flex;align-items:center;gap:8px;margin:0;font-weight:500;"><input type="checkbox" data-col-idx="${i}" ${pii ? 'checked' : ''} /><span>${h.replace(/</g,'&lt;')}</span></label><span class="pill ${pii ? 'pill-pii' : 'pill-ok'}">${pii ? 'PII' : 'KEEP'}</span>`;
-    list.appendChild(div);
-  });
-  document.getElementById('colCard').style.display = 'block';
-  const { cleanRows } = buildSanitized();
-  renderPreview(cleanRows);
+
+  const pickerWrap = document.getElementById('sheetPickerWrap');
+  const sel = document.getElementById('sheetSelect');
+  if (parsedDoc.sheetNames.length > 1) {
+    pickerWrap.style.display = 'block';
+    sel.innerHTML = parsedDoc.sheetNames.map(n => `<option value="${esc(n)}">${esc(n)} (${(parsedDoc.sheets[n] || []).length - 1} rows)</option>`).join('');
+  } else {
+    pickerWrap.style.display = 'none';
+  }
+
+  await loadActiveSheet(parsedDoc.activeSheet);
 });
 
+document.getElementById('sheetSelect').addEventListener('change', async (e) => {
+  await loadActiveSheet(e.target.value);
+});
+
+document.getElementById('colList').addEventListener('change', () => {
+  const res = S.sanitizeRows(currentRows, getSelectedActions(), { maskCells: document.getElementById('maskCells').checked });
+  lastVault = res.vault;
+  document.getElementById('keyBtn').style.display = Object.keys(lastVault).length ? 'inline-block' : 'none';
+  renderPreview(res.cleanRows);
+});
+
+function downloadBlob(content, mime, filename) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
 document.getElementById('scanBtn').addEventListener('click', () => {
-  const { cleanRows, droppedCols, redactedCount } = buildSanitized();
-  const findings = verifyClean(cleanRows);
+  const res = S.sanitizeRows(currentRows, getSelectedActions(), { maskCells: document.getElementById('maskCells').checked });
+  const findings = S.verifyCleanRows(res.cleanRows);
   const box = document.getElementById('statusBox');
-  renderPreview(cleanRows);
+  lastVault = res.vault;
+  document.getElementById('keyBtn').style.display = Object.keys(lastVault).length ? 'inline-block' : 'none';
+  renderPreview(res.cleanRows);
   if (findings.length === 0) {
     box.className = 'status ok';
-    box.textContent = `PASS — 0 PII findings remaining (${droppedCols} sensitive columns dropped, ${redactedCount} cell values redacted). Safe to upload to Mode 2 Privacy Gate.`;
+    box.textContent = `PASS — 0 PII findings remaining (${res.droppedCols} dropped, ${res.tokenizedCols} tokenized, ${res.redactedCells} cell redactions). Ready for Option B PII Gate.`;
   } else {
     box.className = 'status bad';
     box.textContent = 'BLOCKED — ' + findings.join(' | ');
@@ -222,23 +232,27 @@ document.getElementById('scanBtn').addEventListener('click', () => {
 });
 
 document.getElementById('exportBtn').addEventListener('click', () => {
-  const { cleanRows, droppedCols, redactedCount } = buildSanitized();
-  const findings = verifyClean(cleanRows);
+  const res = S.sanitizeRows(currentRows, getSelectedActions(), { maskCells: document.getElementById('maskCells').checked });
+  const findings = S.verifyCleanRows(res.cleanRows);
   const box = document.getElementById('statusBox');
-  renderPreview(cleanRows);
+  lastVault = res.vault;
+  document.getElementById('keyBtn').style.display = Object.keys(lastVault).length ? 'inline-block' : 'none';
+  renderPreview(res.cleanRows);
   if (findings.length > 0) {
     box.className = 'status bad';
-    box.textContent = 'Export blocked until remaining PII is dropped or masked: ' + findings.join(' | ');
+    box.textContent = 'Export blocked until remaining PII is dropped/tokenized/redacted: ' + findings.join(' | ');
     return;
   }
-  const csvOut = '\uFEFF' + cleanRows.map(r => r.map(escapeCsvCell).join(',')).join('\r\n');
-  const blob = new Blob([csvOut], { type: 'text/csv;charset=utf-8' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = rawFileName;
-  a.click();
+  const outName = rawBaseName + '_sanitized.csv';
+  downloadBlob(S.rowsToUtf8BomCsv(res.cleanRows), 'text/csv;charset=utf-8', outName);
   box.className = 'status ok';
-  box.textContent = `Downloaded ${rawFileName} locally (${cleanRows.length - 1} rows, ${droppedCols} PII columns stripped, ${redactedCount} cell redactions).`;
+  box.textContent = `Downloaded ${outName} locally (${res.cleanRows.length - 1} rows, ${res.droppedCols} dropped, ${res.tokenizedCols} tokenized, ${res.redactedCells} cell redactions).`;
+});
+
+document.getElementById('keyBtn').addEventListener('click', () => {
+  if (!Object.keys(lastVault).length) return;
+  const keyName = rawBaseName + '_PRIVATE_KEY_DO_NOT_UPLOAD.json';
+  downloadBlob(JSON.stringify(lastVault, null, 2), 'application/json;charset=utf-8', keyName);
 });
 </script>
 </body>
