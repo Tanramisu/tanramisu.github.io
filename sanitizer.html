@@ -39,6 +39,9 @@
     .status { margin-top:14px; padding:12px 14px; border-radius:8px; font-size:13.5px; display:none; }
     .status.ok { display:block; background:#f0fdf4; border:1px solid #bbf7d0; color:#14532d; }
     .status.bad { display:block; background:#fef2f2; border:1px solid #fecaca; color:#7f1d1d; }
+    .tabs { display:flex; gap:10px; margin-bottom:20px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .tab-btn { background:#f5f5f4; color:var(--ink); border:1px solid var(--line); padding:9px 16px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
     table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:12px; overflow:auto; display:block; }
     th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; white-space:nowrap; }
     th { background:#f5f5f4; }
@@ -56,6 +59,12 @@
       <strong>Prefer a CLI script?</strong> <a href="local_sanitizer.py" download>Download <code>local_sanitizer.py</code></a> (zero dependencies, zero network imports).
     </div>
 
+    <div class="tabs">
+      <button id="tabSanitizeBtn" class="tab-btn active" type="button">1. Clean / Replace with Codes (Before Upload)</button>
+      <button id="tabRestoreBtn" class="tab-btn" type="button">2. Restore Returned Report Locally (Fill Real Names Back)</button>
+    </div>
+
+    <div id="panelSanitize">
     <div class="card">
       <label for="fileInput">1. Select your Orders or Settlements file (.xlsx, .xls, .ods, .csv, .tsv)</label>
       <input id="fileInput" type="file" accept=".xlsx,.xls,.ods,.csv,.tsv,text/csv" />
@@ -83,6 +92,24 @@
       </div>
       <div id="statusBox" class="status"></div>
       <div id="previewWrap"></div>
+    </div>
+    </div>
+
+    <div id="panelRestore" style="display:none;">
+      <div class="card">
+        <h2 style="margin:0 0 8px;font-size:18px;">Restore Codes Back to Original Data (100% Offline)</h2>
+        <p style="margin:0 0 16px;font-size:14px;color:var(--muted);">
+          When you used <strong>Tokenize Locally (<code>TOK-000001</code>)</strong> before uploading, load the report/file we sent back (<code>.html</code>, <code>.csv</code>, <code>.json</code>, or <code>.txt</code>) plus the private key file you saved on your computer. Every code is filled back locally in your browser — nothing leaves your device.
+        </p>
+        <label for="restoreReportInput">1. Select the returned file from Tanramisu (.html / .csv / .json / .txt)</label>
+        <input id="restoreReportInput" type="file" accept=".html,.htm,.csv,.json,.txt" />
+        <label for="restoreKeyInput" style="margin-top:14px;">2. Select your private local key file (*_PRIVATE_KEY_DO_NOT_UPLOAD.json)</label>
+        <input id="restoreKeyInput" type="file" accept=".json,application/json" />
+        <div class="btns">
+          <button id="restoreRunBtn" class="primary" type="button">Fill Original Values Back &amp; Download</button>
+        </div>
+        <div id="restoreStatus" class="status"></div>
+      </div>
     </div>
   </div>
 
@@ -253,6 +280,49 @@ document.getElementById('keyBtn').addEventListener('click', () => {
   if (!Object.keys(lastVault).length) return;
   const keyName = rawBaseName + '_PRIVATE_KEY_DO_NOT_UPLOAD.json';
   downloadBlob(JSON.stringify(lastVault, null, 2), 'application/json;charset=utf-8', keyName);
+});
+
+// Tab switching
+const tabSan = document.getElementById('tabSanitizeBtn');
+const tabRes = document.getElementById('tabRestoreBtn');
+const panSan = document.getElementById('panelSanitize');
+const panRes = document.getElementById('panelRestore');
+tabSan.addEventListener('click', () => {
+  tabSan.classList.add('active'); tabRes.classList.remove('active');
+  panSan.style.display = 'block'; panRes.style.display = 'none';
+});
+tabRes.addEventListener('click', () => {
+  tabRes.classList.add('active'); tabSan.classList.remove('active');
+  panRes.style.display = 'block'; panSan.style.display = 'none';
+});
+
+// Local Restore
+document.getElementById('restoreRunBtn').addEventListener('click', async () => {
+  const repFile = document.getElementById('restoreReportInput').files[0];
+  const keyFile = document.getElementById('restoreKeyInput').files[0];
+  const box = document.getElementById('restoreStatus');
+  if (!repFile || !keyFile) {
+    box.className = 'status bad';
+    box.textContent = 'Please select both the returned report file and your local private key JSON.';
+    return;
+  }
+  try {
+    const repText = await repFile.text();
+    const vault = JSON.parse(await keyFile.text());
+    const { restored, replacements } = S.restoreTextWithVault(repText, vault);
+    const extMatch = repFile.name.match(/(\.[a-z0-9]+)$/i);
+    const ext = extMatch ? extMatch[1] : '.txt';
+    const outName = repFile.name.replace(/(\.[a-z0-9]+)?$/i, '') + '_restored' + ext;
+    const mime = ext.toLowerCase().includes('htm') ? 'text/html;charset=utf-8'
+      : ext.toLowerCase() === '.json' ? 'application/json;charset=utf-8'
+      : 'text/plain;charset=utf-8';
+    downloadBlob(restored, mime, outName);
+    box.className = 'status ok';
+    box.textContent = `Restored ${replacements} code(s) locally and downloaded ${outName}. Zero data sent over the network.`;
+  } catch (err) {
+    box.className = 'status bad';
+    box.textContent = 'Restore failed: ' + (err && err.message ? err.message : String(err));
+  }
 });
 </script>
 </body>
