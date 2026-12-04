@@ -378,7 +378,13 @@ action($('#audit-form'), $('#audit-status'), async (event) => {
       }
       if (version === privacyVersion) openReport(data);
     } else if (response?.id || response?.job_id || response?.jobId) {
-      $('#audit-status').textContent = 'Audit queued. Open History to check its status.';
+      const readyAt = response?.available_at
+        ? new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(response.available_at * 1000))
+        : null;
+      $('#audit-status').textContent = readyAt
+        ? `Audit submitted. Raw files were shredded immediately. Your full report will be ready in History on ${readyAt} (24-hour standard turnaround).`
+        : 'Audit submitted. Your full report will be ready in History within 24 hours.';
+      if (activeTab === 'history') void loadHistory();
     } else {
       throw new ApiError('The audit response is incomplete. Check History before running it again.');
     }
@@ -423,7 +429,10 @@ function renderHistory(container, rows, kind) {
     if (typeof date === 'number' && date < 1e12) date *= 1000;
     const parsedDate = date && new Date(date);
     const displayDate = parsedDate && !Number.isNaN(parsedDate.getTime()) ? new Intl.DateTimeFormat(document.documentElement.lang).format(parsedDate) : date;
-    info.append(node('div', [row.status ?? row.state, displayDate, amount != null ? formatValue(amount / 100, 'amount', row.currency) : ''].filter(Boolean).join(' · '), { class: 'muted' }));
+    const readyDate = row.available_at && (row.status === 'processing' || row.state === 'processing')
+      ? `Ready ${new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(row.available_at * 1000))}`
+      : '';
+    info.append(node('div', [row.status ?? row.state, readyDate, displayDate, amount != null ? formatValue(amount / 100, 'amount', row.currency) : ''].filter(Boolean).join(' · '), { class: 'muted' }));
     item.append(info);
     if (kind === 'orders') {
       const button = node('button', 'Request refund', { type: 'button', class: 'btn ghost' });
@@ -433,7 +442,7 @@ function renderHistory(container, rows, kind) {
         $('#refund-request textarea').focus();
       });
       item.append(button);
-    } else if (!['pending', 'queued', 'running', 'failed'].includes(row.status ?? row.state)) {
+    } else if (!['pending', 'queued', 'running', 'processing', 'failed'].includes(row.status ?? row.state)) {
       const button = node('button', 'Open report', { type: 'button', class: 'btn ghost' });
       action(button, $('#history-status'), async () => {
         const version = privacyVersion;
